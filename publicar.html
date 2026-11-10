@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Publique ou edite uma oportunidade de extensão.">
+  <title>Publicar oportunidade · Vitrine de Extensão</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/publicar.css">
+  <script src="js/shared/util.js" defer></script>
+  <script src="js/shared/dominio.js" defer></script>
+  <script src="js/shared/repositorio.js" defer></script>
+  <script src="js/shared/sessao.js" defer></script>
+  <script src="js/shared/componentes.js" defer></script>
+  <script src="js/shared/layout.js" defer></script>
+  <script src="js/publicar.js" defer></script>
+</head>
+<body data-pagina="publicar">
+  <header id="topo" class="topo"></header>
+
+  <main id="conteudo" class="container pagina-publicar">
+    <div class="cabecalho-pagina">
+      <a class="link-voltar" href="painel.html">&larr; Minhas oportunidades</a>
+      <h1 id="titulo-pagina">Publicar oportunidade de extensão</h1>
+      <p class="subtitulo" id="subtitulo-pagina">Preencha os dados abaixo. Campos com <span class="obrigatorio" aria-hidden="true">*</span> são obrigatórios.</p>
+    </div>
+
+    <div class="layout-publicar">
+      <form id="form-oportunidade" class="form-oportunidade" novalidate>
+        <div id="resumo-erros" class="resumo-erros" role="alert" tabindex="-1" hidden>
+          <h2>Corrija os itens abaixo para publicar</h2>
+          <ul id="lista-erros"></ul>
+        </div>
+
+        <section class="bloco-form" aria-labelledby="secao-basico">
+          <h2 id="secao-basico" class="bloco-titulo"><span class="passo">1</span> Informações da atividade</h2>
+
+          <div class="campo">
+            <label for="titulo">Título <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input type="text" id="titulo" name="titulo" maxlength="140" required aria-describedby="titulo-ajuda erro-titulo">
+            <div class="campo-rodape">
+              <small id="titulo-ajuda" class="ajuda">Seja direto: o título aparece no card da busca.</small>
+              <small class="contador-caracteres" id="contador-titulo">0/120</small>
+            </div>
+            <p class="erro-campo" id="erro-titulo"></p>
+          </div>
+
+          <div class="campo">
+            <label for="descricao">Descrição <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <textarea id="descricao" name="descricao" rows="6" maxlength="2000" required aria-describedby="descricao-ajuda erro-descricao"></textarea>
+            <div class="campo-rodape">
+              <small id="descricao-ajuda" class="ajuda">O que o estudante vai fazer, com quem e onde. Mínimo de 30 caracteres.</small>
+              <small class="contador-caracteres" id="contador-descricao">0/2000</small>
+            </div>
+            <p class="erro-campo" id="erro-descricao"></p>
+          </div>
+
+          <div class="campo">
+            <label for="requisitos">Requisitos <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <textarea id="requisitos" name="requisitos" rows="3" maxlength="1000" required aria-describedby="requisitos-ajuda erro-requisitos"></textarea>
+            <small id="requisitos-ajuda" class="ajuda">Cursos, semestre mínimo, conhecimentos ou disponibilidade exigidos.</small>
+            <p class="erro-campo" id="erro-requisitos"></p>
+          </div>
+
+          <div class="campo">
+            <label for="area">Área temática <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <select id="area" name="area" required aria-describedby="erro-area"></select>
+            <p class="erro-campo" id="erro-area"></p>
+          </div>
+        </section>
+
+        <section class="bloco-form" aria-labelledby="secao-logistica">
+          <h2 id="secao-logistica" class="bloco-titulo"><span class="passo">2</span> Turno, vagas e remuneração</h2>
+
+          <div class="linha-campos">
+            <div class="campo">
+              <label for="turno">Turno <span class="obrigatorio" aria-hidden="true">*</span></label>
+              <select id="turno" name="turno" required aria-describedby="erro-turno"></select>
+              <p class="erro-campo" id="erro-turno"></p>
+            </div>
+            <div class="campo">
+              <label for="modalidade">Modalidade <span class="obrigatorio" aria-hidden="true">*</span></label>
+              <select id="modalidade" name="modalidade" required aria-describedby="erro-modalidade"></select>
+              <p class="erro-campo" id="erro-modalidade"></p>
+            </div>
+          </div>
+
+          <div class="linha-campos">
+            <div class="campo">
+              <label for="cargaHoraria">Carga horária estimada (horas) <span class="obrigatorio" aria-hidden="true">*</span></label>
+              <input type="number" id="cargaHoraria" name="cargaHoraria" min="1" max="400" step="1" inputmode="numeric" required aria-describedby="carga-ajuda erro-cargaHoraria">
+              <small id="carga-ajuda" class="ajuda">Total de horas que podem ser certificadas como extensão.</small>
+              <p class="erro-campo" id="erro-cargaHoraria"></p>
+            </div>
+            <div class="campo">
+              <label for="vagas">Número de vagas <span class="obrigatorio" aria-hidden="true">*</span></label>
+              <input type="number" id="vagas" name="vagas" min="1" max="100" step="1" inputmode="numeric" required aria-describedby="erro-vagas">
+              <p class="erro-campo" id="erro-vagas"></p>
+            </div>
+          </div>
+
+          <fieldset class="campo" id="tipoRemuneracao" aria-describedby="erro-tipoRemuneracao">
+            <legend>Remuneração <span class="obrigatorio" aria-hidden="true">*</span></legend>
+            <div class="opcoes-cartao">
+              <label class="opcao-cartao" for="rem-voluntaria">
+                <input type="radio" id="rem-voluntaria" name="tipoRemuneracao" value="voluntaria">
+                <span><strong>Voluntária</strong><small>Sem bolsa, com certificação de horas</small></span>
+              </label>
+              <label class="opcao-cartao" for="rem-bolsa">
+                <input type="radio" id="rem-bolsa" name="tipoRemuneracao" value="bolsa">
+                <span><strong>Com bolsa</strong><small>Informe o valor mensal</small></span>
+              </label>
+            </div>
+            <p class="erro-campo" id="erro-tipoRemuneracao"></p>
+          </fieldset>
+
+          <div class="campo campo-bolsa" id="campo-bolsa" hidden>
+            <label for="remuneracao">Valor mensal da bolsa (R$) <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input type="number" id="remuneracao" name="remuneracao" min="1" step="0.01" inputmode="decimal" aria-describedby="erro-remuneracao">
+            <p class="erro-campo" id="erro-remuneracao"></p>
+          </div>
+        </section>
+
+        <section class="bloco-form" aria-labelledby="secao-periodo">
+          <h2 id="secao-periodo" class="bloco-titulo"><span class="passo">3</span> Período de inscrições</h2>
+          <div class="linha-campos">
+            <div class="campo">
+              <label for="inicioInscricoes">Início <span class="obrigatorio" aria-hidden="true">*</span></label>
+              <input type="date" id="inicioInscricoes" name="inicioInscricoes" required aria-describedby="erro-inicioInscricoes">
+              <p class="erro-campo" id="erro-inicioInscricoes"></p>
+            </div>
+            <div class="campo">
+              <label for="fimInscricoes">Término <span class="obrigatorio" aria-hidden="true">*</span></label>
+              <input type="date" id="fimInscricoes" name="fimInscricoes" required aria-describedby="fim-ajuda erro-fimInscricoes">
+              <small id="fim-ajuda" class="ajuda">Depois desta data a oportunidade é encerrada automaticamente.</small>
+              <p class="erro-campo" id="erro-fimInscricoes"></p>
+            </div>
+          </div>
+          <p class="duracao" id="duracao" aria-live="polite"></p>
+        </section>
+
+        <div class="barra-envio">
+          <button type="button" id="botao-cancelar" class="botao botao-secundario">Cancelar</button>
+          <button type="submit" id="botao-publicar" class="botao botao-primario">Publicar oportunidade</button>
+        </div>
+      </form>
+
+      <aside class="previa" aria-labelledby="titulo-previa">
+        <div class="previa-fixa">
+          <h2 id="titulo-previa" class="previa-titulo">Pré-visualização</h2>
+          <p class="previa-ajuda">É assim que os estudantes verão o card na busca.</p>
+          <div id="previa-card"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="rodape" class="rodape"></footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Entrar na Vitrine de Extensão (login simulado).">
+  <title>Entrar · Vitrine de Extensão</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/login.css">
+  <script src="js/shared/util.js" defer></script>
+  <script src="js/shared/dominio.js" defer></script>
+  <script src="js/shared/repositorio.js" defer></script>
+  <script src="js/shared/sessao.js" defer></script>
+  <script src="js/shared/componentes.js" defer></script>
+  <script src="js/shared/layout.js" defer></script>
+  <script src="js/login.js" defer></script>
+</head>
+<body data-pagina="login">
+  <header id="topo" class="topo"></header>
+
+  <main id="conteudo" class="container pagina-login">
+    <section class="cartao-login" aria-labelledby="titulo-login">
+      <p class="sobretitulo">Acesso</p>
+      <h1 id="titulo-login">Entrar com a conta institucional</h1>
+      <p class="login-texto">No sistema real o acesso seria feito pelo login único da universidade. Neste protótipo, escolha um perfil de exemplo para continuar.</p>
+      <p id="aviso-retorno" class="aviso aviso-info" hidden></p>
+
+      <h2 class="grupo-titulo">Estudante</h2>
+      <ul id="lista-alunos" class="lista-perfis"></ul>
+
+      <h2 class="grupo-titulo">Professor(a) / pesquisador(a)</h2>
+      <ul id="lista-professores" class="lista-perfis"></ul>
+
+      <p class="login-rodape">Consultar oportunidades não exige login. <a href="index.html">Continuar sem entrar</a></p>
+    </section>
+  </main>
+
+  <footer id="rodape" class="rodape"></footer>
+</body>
+</html>

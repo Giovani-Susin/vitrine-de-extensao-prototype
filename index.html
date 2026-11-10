@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Busque e filtre oportunidades de extensão universitária.">
+  <title>Oportunidades de extensão · Vitrine de Extensão</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/index.css">
+  <script src="js/shared/util.js" defer></script>
+  <script src="js/shared/dominio.js" defer></script>
+  <script src="js/shared/repositorio.js" defer></script>
+  <script src="js/shared/sessao.js" defer></script>
+  <script src="js/shared/componentes.js" defer></script>
+  <script src="js/shared/layout.js" defer></script>
+  <script src="js/index.js" defer></script>
+</head>
+<body data-pagina="index">
+  <header id="topo" class="topo"></header>
+
+  <main id="conteudo">
+    <section class="hero">
+      <div class="container hero-interno">
+        <p class="sobretitulo">Extensão universitária</p>
+        <h1>Encontre a atividade de extensão certa para você</h1>
+        <p class="hero-texto">Busque projetos com inscrições abertas, filtre por área, turno e bolsa e garanta as horas de extensão que o seu curso exige.</p>
+        <form id="form-busca" class="busca" role="search">
+          <label for="campo-busca" class="sr-only">Buscar por título ou descrição</label>
+          <input id="campo-busca" type="search" placeholder="Busque por título ou descrição (ex.: escola, saúde, podcast)" autocomplete="off" maxlength="100">
+          <button type="submit" class="botao botao-destaque">Buscar</button>
+        </form>
+        <ul class="hero-numeros" id="hero-numeros" aria-label="Resumo das oportunidades"></ul>
+      </div>
+    </section>
+
+    <div class="container layout-busca">
+      <div class="fundo-filtros" id="fundo-filtros" hidden></div>
+      <aside id="painel-filtros" class="filtros" aria-labelledby="titulo-filtros">
+        <div class="filtros-cabecalho">
+          <h2 id="titulo-filtros">Filtros</h2>
+          <button type="button" id="fechar-filtros" class="botao-icone so-mobile" aria-label="Fechar filtros">&times;</button>
+        </div>
+
+        <fieldset class="grupo-filtro">
+          <legend>Situação das inscrições</legend>
+          <div id="filtro-situacao" class="opcoes"></div>
+        </fieldset>
+        <fieldset class="grupo-filtro">
+          <legend>Área temática</legend>
+          <div id="filtro-area" class="opcoes"></div>
+        </fieldset>
+        <fieldset class="grupo-filtro">
+          <legend>Turno</legend>
+          <div id="filtro-turno" class="opcoes opcoes-pilulas"></div>
+        </fieldset>
+        <fieldset class="grupo-filtro">
+          <legend>Modalidade</legend>
+          <div id="filtro-modalidade" class="opcoes opcoes-pilulas"></div>
+        </fieldset>
+        <fieldset class="grupo-filtro">
+          <legend>Remuneração</legend>
+          <div id="filtro-remuneracao" class="opcoes"></div>
+        </fieldset>
+
+        <div class="filtros-rodape so-mobile">
+          <button type="button" id="limpar-filtros-mobile" class="botao botao-secundario">Limpar</button>
+          <button type="button" id="ver-resultados" class="botao botao-primario">Ver resultados</button>
+        </div>
+      </aside>
+
+      <section class="resultados" aria-labelledby="contagem-resultados">
+        <div class="barra-resultados">
+          <h2 id="contagem-resultados" class="contagem" aria-live="polite"></h2>
+          <div class="barra-acoes">
+            <button type="button" id="abrir-filtros" class="botao botao-secundario botao-pequeno so-mobile" aria-controls="painel-filtros">
+              Filtros <span id="contador-filtros" class="contador" hidden></span>
+            </button>
+            <div class="ordenacao">
+              <label for="ordenacao">Ordenar por</label>
+              <select id="ordenacao"></select>
+            </div>
+          </div>
+        </div>
+
+        <div id="filtros-ativos" class="filtros-ativos" hidden>
+          <span class="filtros-ativos-rotulo">Filtros aplicados:</span>
+          <ul id="lista-chips" class="lista-chips"></ul>
+          <button type="button" id="limpar-todos" class="botao-texto">Limpar todos</button>
+        </div>
+
+        <div id="lista-oportunidades" class="grade-cards"></div>
+
+        <div id="estado-vazio" class="estado-vazio" hidden>
+          <svg class="estado-vazio-ilustracao" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <circle cx="52" cy="52" r="30"></circle>
+            <path d="M74 74l26 26"></path>
+            <path d="M42 46h20M42 58h12"></path>
+          </svg>
+          <h3>Nenhuma oportunidade encontrada</h3>
+          <p id="estado-vazio-texto">Tente outras palavras-chave ou remova alguns filtros.</p>
+          <button type="button" id="limpar-vazio" class="botao botao-primario">Limpar busca e filtros</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="rodape" class="rodape"></footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gerencie as oportunidades de extensão que você publicou.">
+  <title>Minhas oportunidades · Vitrine de Extensão</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/painel.css">
+  <script src="js/shared/util.js" defer></script>
+  <script src="js/shared/dominio.js" defer></script>
+  <script src="js/shared/repositorio.js" defer></script>
+  <script src="js/shared/sessao.js" defer></script>
+  <script src="js/shared/componentes.js" defer></script>
+  <script src="js/shared/layout.js" defer></script>
+  <script src="js/painel.js" defer></script>
+</head>
+<body data-pagina="painel">
+  <header id="topo" class="topo"></header>
+
+  <main id="conteudo" class="container pagina-painel">
+    <div class="cabecalho-painel">
+      <div>
+        <p class="sobretitulo" id="saudacao"></p>
+        <h1>Minhas oportunidades</h1>
+      </div>
+      <a href="publicar.html" class="botao botao-primario">+ Nova oportunidade</a>
+    </div>
+
+    <ul class="indicadores" id="indicadores" aria-label="Resumo"></ul>
+
+    <section aria-labelledby="titulo-lista" class="secao-lista">
+      <h2 id="titulo-lista" class="sr-only">Lista de oportunidades publicadas</h2>
+      <table class="tabela" id="tabela">
+        <thead>
+          <tr>
+            <th scope="col">Oportunidade</th>
+            <th scope="col">Situação</th>
+            <th scope="col">Inscrições</th>
+            <th scope="col">Candidaturas</th>
+            <th scope="col"><span class="sr-only">Ações</span></th>
+          </tr>
+        </thead>
+        <tbody id="corpo-tabela"></tbody>
+      </table>
+
+      <div id="painel-vazio" class="estado-vazio" hidden>
+        <svg class="estado-vazio-ilustracao" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <rect x="20" y="26" width="80" height="68" rx="10"></rect>
+          <path d="M60 46v28M46 60h28"></path>
+        </svg>
+        <h3>Você ainda não publicou oportunidades</h3>
+        <p>Divulgue seu projeto de extensão para que estudantes possam se candidatar.</p>
+        <a href="publicar.html" class="botao botao-primario">Publicar a primeira oportunidade</a>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dialogo-reativar" class="dialogo" aria-labelledby="titulo-reativar">
+    <form id="form-reativar" class="dialogo-conteudo" novalidate>
+      <h2 id="titulo-reativar" class="dialogo-titulo">Reativar inscrições</h2>
+      <p class="dialogo-texto">Defina uma nova data de término para <strong id="reativar-nome"></strong>. Sem um novo prazo a oportunidade voltaria a encerrar sozinha.</p>
+      <div class="campo">
+        <label for="novo-fim">Novo término das inscrições</label>
+        <input type="date" id="novo-fim" required aria-describedby="erro-novo-fim">
+        <p class="erro-campo" id="erro-novo-fim"></p>
+      </div>
+      <div class="dialogo-acoes">
+        <button type="button" id="cancelar-reativar" class="botao botao-secundario">Cancelar</button>
+        <button type="submit" class="botao botao-primario">Reativar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer id="rodape" class="rodape"></footer>
+</body>
+</html>

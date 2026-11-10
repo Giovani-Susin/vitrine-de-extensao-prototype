@@ -1,0 +1,96 @@
+/*
+ * login.css — escolha de perfil (login simulado).
+ */
+
+.pagina-login {
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+}
+
+.cartao-login {
+  width: 100%;
+  max-width: 520px;
+  padding: 32px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra);
+}
+
+.cartao-login h1 {
+  font-size: 1.6rem;
+}
+
+.login-texto {
+  color: var(--cor-texto-suave);
+}
+
+.grupo-titulo {
+  margin: 24px 0 10px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+}
+
+.lista-perfis {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transicao), background var(--transicao);
+}
+
+.perfil:hover {
+  border-color: var(--cor-primaria);
+  background: var(--cor-primaria-clara);
+}
+
+.perfil-texto {
+  flex: 1;
+}
+
+.perfil-texto strong,
+.perfil-texto small {
+  display: block;
+}
+
+.perfil-texto small {
+  color: var(--cor-texto-suave);
+}
+
+.perfil-seta {
+  color: var(--cor-primaria);
+  font-size: 1.2rem;
+}
+
+.login-rodape {
+  margin: 28px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--cor-borda);
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 560px) {
+  .cartao-login {
+    padding: 22px;
+  }
+}

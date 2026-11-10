@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Detalhes de uma oportunidade de extensão.">
+  <title>Oportunidade · Vitrine de Extensão</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/oportunidade.css">
+  <script src="js/shared/util.js" defer></script>
+  <script src="js/shared/dominio.js" defer></script>
+  <script src="js/shared/repositorio.js" defer></script>
+  <script src="js/shared/sessao.js" defer></script>
+  <script src="js/shared/componentes.js" defer></script>
+  <script src="js/shared/layout.js" defer></script>
+  <script src="js/oportunidade.js" defer></script>
+</head>
+<body data-pagina="oportunidade">
+  <header id="topo" class="topo"></header>
+
+  <main id="conteudo" class="container pagina-detalhe">
+    <a id="link-voltar" class="link-voltar" href="index.html">&larr; Voltar para as oportunidades</a>
+
+    <div id="nao-encontrada" class="estado-vazio" hidden>
+      <svg class="estado-vazio-ilustracao" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+        <rect x="22" y="18" width="76" height="84" rx="10"></rect>
+        <path d="M44 50l32 32M76 50 44 82"></path>
+      </svg>
+      <h1>Oportunidade não encontrada</h1>
+      <p>Ela pode ter sido removida ou o endereço está incorreto.</p>
+      <a class="botao botao-primario" href="index.html">Ver todas as oportunidades</a>
+    </div>
+
+    <article id="detalhe" class="detalhe" hidden>
+      <header class="detalhe-cabecalho">
+        <div id="detalhe-etiquetas" class="detalhe-etiquetas"></div>
+        <h1 id="det-titulo"></h1>
+        <p class="detalhe-responsavel">
+          <span id="det-avatar" class="avatar avatar-grande" aria-hidden="true"></span>
+          <span><strong id="det-responsavel"></strong><small id="det-unidade"></small></span>
+        </p>
+      </header>
+
+      <div id="aviso-situacao" class="aviso" role="status" hidden></div>
+
+      <div class="detalhe-grade">
+        <div class="detalhe-corpo">
+          <section class="secao-texto" aria-labelledby="titulo-sobre">
+            <h2 id="titulo-sobre">Sobre a atividade</h2>
+            <p id="det-descricao" class="texto-longo"></p>
+          </section>
+          <section class="secao-texto" aria-labelledby="titulo-requisitos">
+            <h2 id="titulo-requisitos">Requisitos</h2>
+            <p id="det-requisitos" class="texto-longo"></p>
+          </section>
+        </div>
+
+        <aside class="detalhe-lateral" aria-label="Resumo e inscrição">
+          <div class="cartao-resumo">
+            <p id="det-prazo" class="prazo-destaque"></p>
+            <dl class="lista-dados">
+              <div><dt>Período de inscrição</dt><dd id="det-periodo"></dd></div>
+              <div><dt>Turno</dt><dd id="det-turno"></dd></div>
+              <div><dt>Modalidade</dt><dd id="det-modalidade"></dd></div>
+              <div><dt>Carga horária estimada</dt><dd id="det-carga"></dd></div>
+              <div><dt>Remuneração</dt><dd id="det-remuneracao"></dd></div>
+              <div><dt>Vagas</dt><dd id="det-vagas"></dd></div>
+            </dl>
+            <div id="acoes" class="acoes-detalhe"></div>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <dialog id="dialogo-candidatura" class="dialogo" aria-labelledby="titulo-candidatura">
+    <form id="form-candidatura" class="dialogo-conteudo" method="dialog">
+      <h2 id="titulo-candidatura" class="dialogo-titulo">Confirmar candidatura</h2>
+      <p class="dialogo-texto">Você está se candidatando a <strong id="dlg-oportunidade"></strong>. O responsável receberá seus dados de estudante.</p>
+      <div class="campo">
+        <label for="mensagem-candidatura">Mensagem ao responsável <span class="opcional">(opcional)</span></label>
+        <textarea id="mensagem-candidatura" rows="4" maxlength="500" placeholder="Conte brevemente seu interesse e sua disponibilidade."></textarea>
+      </div>
+      <div class="dialogo-acoes">
+        <button type="submit" value="cancelar" class="botao botao-secundario">Cancelar</button>
+        <button type="submit" value="enviar" class="botao botao-primario">Enviar candidatura</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer id="rodape" class="rodape"></footer>
+</body>
+</html>
