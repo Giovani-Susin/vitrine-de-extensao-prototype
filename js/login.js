@@ -22,15 +22,20 @@
     return usuario.perfil === 'professor' ? 'painel.html' : 'index.html';
   }
 
-  var usuarios = repo.listarUsuarios();
+  /* Só alguns perfis de exemplo aparecem; os demais existem apenas como candidatos e responsáveis. */
+  var usuarios = repo.listarUsuarios().filter(function (x) { return x.login; });
   u.$('#lista-alunos').innerHTML = usuarios.filter(function (x) { return x.perfil === 'aluno'; }).map(itemPerfil).join('');
   u.$('#lista-professores').innerHTML = usuarios.filter(function (x) { return x.perfil === 'professor'; }).map(itemPerfil).join('');
 
   if (retorno) {
     var aviso = u.$('#aviso-retorno');
-    aviso.textContent = /^(publicar|painel)/.test(retorno)
-      ? 'Entre como professor(a) para publicar e gerenciar oportunidades.'
-      : 'Entre para continuar de onde parou.';
+    if (/^(publicar|painel|candidatos)/.test(retorno)) {
+      aviso.textContent = 'Entre como professor(a) para publicar e gerenciar oportunidades.';
+    } else if (/^candidaturas/.test(retorno)) {
+      aviso.textContent = 'Entre como estudante para acompanhar suas candidaturas.';
+    } else {
+      aviso.textContent = 'Entre para continuar de onde parou.';
+    }
     aviso.hidden = false;
   }
 

@@ -113,6 +113,35 @@ fieldset.invalido {
   background: none;
 }
 
+/* Turnos: a vaga pode combinar mais de um (ex.: manhã/tarde). */
+.opcoes-turno {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.opcao-turno {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.opcao-turno:has(input:checked) {
+  border-color: var(--cor-primaria);
+  background: var(--cor-primaria-clara);
+}
+
+fieldset.invalido .opcao-turno {
+  border-color: var(--cor-erro);
+}
+
 .campo-bolsa {
   max-width: 260px;
 }
@@ -134,7 +163,7 @@ fieldset.invalido {
 }
 
 .resumo-erros:focus {
-  outline: 3px solid var(--cor-destaque);
+  outline: 2px solid var(--cor-foco);
   outline-offset: 2px;
 }
 
@@ -165,7 +194,7 @@ fieldset.invalido {
 /* Pré-visualização. */
 .previa-fixa {
   position: sticky;
-  top: 84px;
+  top: 112px;
 }
 
 .previa-titulo {

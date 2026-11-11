@@ -70,14 +70,15 @@
         </section>
 
         <section class="bloco-form" aria-labelledby="secao-logistica">
-          <h2 id="secao-logistica" class="bloco-titulo"><span class="passo">2</span> Turno, vagas e remuneração</h2>
+          <h2 id="secao-logistica" class="bloco-titulo"><span class="passo">2</span> Turnos, vagas e remuneração</h2>
 
           <div class="linha-campos">
-            <div class="campo">
-              <label for="turno">Turno <span class="obrigatorio" aria-hidden="true">*</span></label>
-              <select id="turno" name="turno" required aria-describedby="erro-turno"></select>
-              <p class="erro-campo" id="erro-turno"></p>
-            </div>
+            <fieldset class="campo" id="turnos" aria-describedby="turnos-ajuda erro-turnos">
+              <legend>Turnos <span class="obrigatorio" aria-hidden="true">*</span></legend>
+              <div class="opcoes-turno" id="opcoes-turno"></div>
+              <small id="turnos-ajuda" class="ajuda">Marque todos os turnos em que o estudante pode atuar.</small>
+              <p class="erro-campo" id="erro-turnos"></p>
+            </fieldset>
             <div class="campo">
               <label for="modalidade">Modalidade <span class="obrigatorio" aria-hidden="true">*</span></label>
               <select id="modalidade" name="modalidade" required aria-describedby="erro-modalidade"></select>
@@ -87,9 +88,9 @@
 
           <div class="linha-campos">
             <div class="campo">
-              <label for="cargaHoraria">Carga horária estimada (horas) <span class="obrigatorio" aria-hidden="true">*</span></label>
-              <input type="number" id="cargaHoraria" name="cargaHoraria" min="1" max="400" step="1" inputmode="numeric" required aria-describedby="carga-ajuda erro-cargaHoraria">
-              <small id="carga-ajuda" class="ajuda">Total de horas que podem ser certificadas como extensão.</small>
+              <label for="cargaHoraria">Carga horária semanal (horas) <span class="obrigatorio" aria-hidden="true">*</span></label>
+              <input type="number" id="cargaHoraria" name="cargaHoraria" min="1" max="40" step="1" inputmode="numeric" required aria-describedby="carga-ajuda erro-cargaHoraria">
+              <small id="carga-ajuda" class="ajuda">Bolsas de extensão costumam ter 20 horas semanais.</small>
               <p class="erro-campo" id="erro-cargaHoraria"></p>
             </div>
             <div class="campo">

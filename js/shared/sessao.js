@@ -10,7 +10,7 @@ App.sessao = (function () {
 
   var u = App.util;
   var CHAVE = 'vitrine.usuario';
-  var PAGINAS_RETORNO = /^(index|oportunidade|publicar|painel)\.html(\?[\w=&%.-]*)?$/;
+  var PAGINAS_RETORNO = /^(index|oportunidade|publicar|painel|candidaturas|candidatos)\.html(\?[\w=&%.-]*)?$/;
 
   function usuarioAtual() {
     var id = u.lerLocal(CHAVE);
@@ -36,7 +36,9 @@ App.sessao = (function () {
     var usuario = usuarioAtual();
     if (usuario && usuario.perfil === perfil) { return usuario; }
     if (usuario) {
-      u.definirFlash('Esta área é exclusiva para professores e pesquisadores.', 'erro');
+      u.definirFlash(perfil === 'aluno'
+        ? 'Esta área é exclusiva para estudantes.'
+        : 'Esta área é exclusiva para professores e pesquisadores.', 'erro');
       window.location.replace('index.html');
       return null;
     }

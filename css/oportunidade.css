@@ -66,7 +66,7 @@
 
 .detalhe-lateral {
   position: sticky;
-  top: 84px;
+  top: 112px;
 }
 
 .cartao-resumo {
@@ -98,8 +98,8 @@
 }
 
 .prazo-destaque.prazo-encerrada {
-  background: #eceff3;
-  color: #5b6573;
+  background: #f0f2f5;
+  color: var(--cor-texto-suave);
 }
 
 .lista-dados {
@@ -138,14 +138,30 @@
   text-align: center;
 }
 
-.confirmacao {
-  margin: 0;
-  padding: 12px;
+/* Situação da candidatura do estudante logado. */
+.minha-candidatura {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--cor-borda);
   border-radius: var(--raio);
-  background: var(--cor-sucesso-fundo);
-  color: var(--cor-sucesso);
-  font-weight: 700;
-  text-align: center;
+  background: var(--cor-superficie-suave);
+}
+
+.minha-candidatura-rotulo {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+}
+
+.minha-candidatura .selo {
+  font-size: 0.85rem;
+  padding: 4px 10px;
 }
 
 #dialogo-candidatura textarea {

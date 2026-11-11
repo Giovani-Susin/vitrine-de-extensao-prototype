@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Acompanhe suas candidaturas a oportunidades de extensão.">
+  <title>Minhas candidaturas · Vitrine de Extensão</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/candidaturas.css">
+  <script src="js/shared/util.js" defer></script>
+  <script src="js/shared/dominio.js" defer></script>
+  <script src="js/shared/repositorio.js" defer></script>
+  <script src="js/shared/sessao.js" defer></script>
+  <script src="js/shared/componentes.js" defer></script>
+  <script src="js/shared/layout.js" defer></script>
+  <script src="js/candidaturas.js" defer></script>
+</head>
+<body data-pagina="candidaturas">
+  <header id="topo" class="topo"></header>
+
+  <main id="conteudo" class="container pagina-candidaturas">
+    <div class="cabecalho-pagina">
+      <p class="sobretitulo">Área do estudante</p>
+      <h1>Minhas candidaturas</h1>
+      <p class="subtitulo">Acompanhe cada etapa da seleção e leia as mensagens dos responsáveis aqui mesmo. Você não precisa ficar conferindo o e-mail institucional.</p>
+    </div>
+
+    <ul class="indicadores" id="indicadores" aria-label="Resumo das candidaturas"></ul>
+
+    <div class="barra-abas" role="group" aria-label="Filtrar candidaturas">
+      <button type="button" class="aba" data-aba="todas" aria-pressed="true">Todas <span class="aba-numero" id="num-todas"></span></button>
+      <button type="button" class="aba" data-aba="andamento" aria-pressed="false">Em andamento <span class="aba-numero" id="num-andamento"></span></button>
+      <button type="button" class="aba" data-aba="finalizadas" aria-pressed="false">Finalizadas <span class="aba-numero" id="num-finalizadas"></span></button>
+    </div>
+
+    <div id="lista-candidaturas" class="lista-candidaturas" aria-live="polite"></div>
+
+    <div id="sem-candidaturas" class="estado-vazio" hidden>
+      <svg class="estado-vazio-ilustracao" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+        <rect x="24" y="16" width="72" height="88" rx="6"></rect>
+        <path d="M40 44h40M40 60h40M40 76h24"></path>
+      </svg>
+      <h2 id="sem-candidaturas-titulo">Você ainda não se candidatou</h2>
+      <p id="sem-candidaturas-texto">Quando você se candidatar, o andamento e as respostas dos responsáveis aparecem aqui.</p>
+      <a class="botao botao-primario" href="index.html">Buscar oportunidades</a>
+    </div>
+  </main>
+
+  <dialog id="dialogo-desistir" class="dialogo" aria-labelledby="titulo-desistir">
+    <form id="form-desistir" class="dialogo-conteudo" method="dialog">
+      <h2 id="titulo-desistir" class="dialogo-titulo">Desistir da candidatura?</h2>
+      <p class="dialogo-texto">Você deixará de participar da seleção de <strong id="desistir-nome"></strong>. Essa ação não pode ser desfeita.</p>
+      <div class="campo">
+        <label for="motivo-desistencia">Motivo <span class="opcional">(opcional, o responsável verá)</span></label>
+        <textarea id="motivo-desistencia" rows="3" maxlength="300" placeholder="Ex.: consegui outra bolsa no mesmo horário."></textarea>
+      </div>
+      <div class="dialogo-acoes">
+        <button type="submit" value="cancelar" class="botao botao-secundario">Continuar na seleção</button>
+        <button type="submit" value="desistir" class="botao botao-perigo">Desistir</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer id="rodape" class="rodape"></footer>
+</body>
+</html>

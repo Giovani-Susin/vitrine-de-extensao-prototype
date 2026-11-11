@@ -20,7 +20,8 @@ App.dominio = (function () {
     'Tecnologia e Produção',
     'Trabalho'
   ];
-  var TURNOS = ['Manhã', 'Tarde', 'Noite', 'Flexível'];
+  /* Como no mural de bolsas, a vaga pode combinar turnos (ex.: manhã/tarde). */
+  var TURNOS = ['Manhã', 'Tarde', 'Noite'];
   var MODALIDADES = ['Presencial', 'Remota', 'Híbrida'];
 
   var STATUS = { EM_BREVE: 'em-breve', ABERTA: 'aberta', ENCERRADA: 'encerrada' };
@@ -44,7 +45,75 @@ App.dominio = (function () {
     { valor: 'titulo', rotulo: 'Título (A–Z)' }
   ];
 
-  var LIMITES = { titulo: 120, descricaoMin: 30, descricaoMax: 2000, requisitosMax: 1000, cargaMax: 400, vagasMax: 100 };
+  /* cargaHoraria = horas semanais, como no mural de bolsas (bolsas de extensão costumam ser de 20 h). */
+  var LIMITES = { titulo: 120, descricaoMin: 30, descricaoMax: 2000, requisitosMax: 1000, cargaMax: 40, vagasMax: 100, notaMax: 600 };
+
+  /* ---------- Acompanhamento da candidatura ---------- */
+  var CANDIDATURA = {
+    ENVIADA: 'enviada',
+    EM_ANALISE: 'em-analise',
+    ENTREVISTA: 'entrevista',
+    SELECIONADA: 'selecionada',
+    NAO_SELECIONADA: 'nao-selecionada',
+    DESISTENCIA: 'desistencia'
+  };
+  var ROTULO_CANDIDATURA = {
+    enviada: 'Enviada',
+    'em-analise': 'Em análise',
+    entrevista: 'Entrevista agendada',
+    selecionada: 'Selecionada',
+    'nao-selecionada': 'Não selecionada',
+    desistencia: 'Desistência'
+  };
+  /* Etapas exibidas no indicador de progresso do aluno. */
+  var ETAPAS_CANDIDATURA = [
+    { chave: 'enviada', rotulo: 'Enviada' },
+    { chave: 'em-analise', rotulo: 'Em análise' },
+    { chave: 'entrevista', rotulo: 'Entrevista' },
+    { chave: 'resultado', rotulo: 'Resultado' }
+  ];
+  /* Transições que o responsável pode fazer. Situações finais não mudam mais. */
+  var TRANSICOES = {
+    enviada: ['em-analise', 'entrevista', 'selecionada', 'nao-selecionada'],
+    'em-analise': ['entrevista', 'selecionada', 'nao-selecionada'],
+    entrevista: ['selecionada', 'nao-selecionada'],
+    selecionada: [],
+    'nao-selecionada': [],
+    desistencia: []
+  };
+
+  function candidaturaFinalizada(situacao) {
+    return TRANSICOES[situacao] !== undefined && TRANSICOES[situacao].length === 0;
+  }
+
+  function podeTransitar(de, para) {
+    return (TRANSICOES[de] || []).indexOf(para) !== -1;
+  }
+
+  /* Índice da etapa atual no indicador de progresso (0 a 3). */
+  function etapaDe(candidatura) {
+    var s = candidatura.situacao;
+    if (s === CANDIDATURA.ENVIADA) { return 0; }
+    if (s === CANDIDATURA.EM_ANALISE) { return 1; }
+    if (s === CANDIDATURA.ENTREVISTA) { return 2; }
+    return 3;
+  }
+
+  /* Valida a atualização feita pelo responsável. Retorna mensagem de erro ou ''. */
+  function validarAtualizacao(atual, nova, nota, ocupadas, vagas) {
+    if (!podeTransitar(atual, nova)) { return 'Esta mudança de situação não é permitida.'; }
+    var texto = String(nota || '').trim();
+    if (texto.length > LIMITES.notaMax) { return 'A mensagem deve ter no máximo ' + LIMITES.notaMax + ' caracteres.'; }
+    if ((nova === CANDIDATURA.ENTREVISTA || nova === CANDIDATURA.SELECIONADA) && !texto) {
+      return nova === CANDIDATURA.ENTREVISTA
+        ? 'Informe data, horário e local (ou link) da entrevista.'
+        : 'Informe os próximos passos para o estudante (ex.: documentos e data de início).';
+    }
+    if (nova === CANDIDATURA.SELECIONADA && ocupadas >= vagas) {
+      return 'Todas as ' + vagas + ' vagas já foram preenchidas.';
+    }
+    return '';
+  }
   var DIAS_URGENTE = 3;
 
   /* ---------- Situação das inscrições (RF-P4) ---------- */
@@ -82,6 +151,16 @@ App.dominio = (function () {
 
   function textoRemuneracao(op) {
     return Number(op.remuneracao) > 0 ? u.formatarMoeda(op.remuneracao) + '/mês' : 'Voluntária';
+  }
+
+  /* "manhã/tarde", no formato do mural de bolsas. */
+  function textoTurnos(op) {
+    var lista = (op.turnos || []).slice().sort(function (a, b) { return TURNOS.indexOf(a) - TURNOS.indexOf(b); });
+    return lista.length ? lista.join('/').toLowerCase() : '';
+  }
+
+  function textoCarga(op) {
+    return op.cargaHoraria ? op.cargaHoraria + 'h semanais' : '';
   }
 
   /* ---------- Validação da publicação (RF-P1, RF-P2) ---------- */
@@ -124,13 +203,16 @@ App.dominio = (function () {
     }
 
     if (AREAS.indexOf(dados.area) === -1) { erros.area = 'Selecione a área temática.'; }
-    if (TURNOS.indexOf(dados.turno) === -1) { erros.turno = 'Selecione o turno.'; }
+    var turnos = Array.isArray(dados.turnos) ? dados.turnos : [];
+    if (!turnos.length || turnos.some(function (t) { return TURNOS.indexOf(t) === -1; })) {
+      erros.turnos = 'Selecione pelo menos um turno.';
+    }
     if (MODALIDADES.indexOf(dados.modalidade) === -1) { erros.modalidade = 'Selecione a modalidade.'; }
 
     if (vazio(dados.cargaHoraria)) {
-      erros.cargaHoraria = 'Informe a carga horária estimada.';
+      erros.cargaHoraria = 'Informe a carga horária semanal.';
     } else if (!inteiroEntre(dados.cargaHoraria, 1, LIMITES.cargaMax)) {
-      erros.cargaHoraria = 'Informe um número inteiro de horas entre 1 e ' + LIMITES.cargaMax + '.';
+      erros.cargaHoraria = 'Informe um número inteiro de horas semanais entre 1 e ' + LIMITES.cargaMax + '.';
     }
 
     if (vazio(dados.vagas)) {
@@ -192,7 +274,7 @@ App.dominio = (function () {
     }
     if (!correspondeSituacao(statusDe(op, hoje), filtro.situacao)) { return false; }
     if (filtro.areas.length && filtro.areas.indexOf(op.area) === -1) { return false; }
-    if (filtro.turnos.length && filtro.turnos.indexOf(op.turno) === -1) { return false; }
+    if (filtro.turnos.length && !(op.turnos || []).some(function (t) { return filtro.turnos.indexOf(t) !== -1; })) { return false; }
     if (filtro.modalidades.length && filtro.modalidades.indexOf(op.modalidade) === -1) { return false; }
     if (filtro.remuneracao === 'bolsa' && !(op.remuneracao > 0)) { return false; }
     if (filtro.remuneracao === 'voluntaria' && op.remuneracao > 0) { return false; }
@@ -226,6 +308,15 @@ App.dominio = (function () {
     REMUNERACOES: REMUNERACOES,
     ORDENACOES: ORDENACOES,
     LIMITES: LIMITES,
+    CANDIDATURA: CANDIDATURA,
+    ROTULO_CANDIDATURA: ROTULO_CANDIDATURA,
+    ETAPAS_CANDIDATURA: ETAPAS_CANDIDATURA,
+    candidaturaFinalizada: candidaturaFinalizada,
+    podeTransitar: podeTransitar,
+    etapaDe: etapaDe,
+    validarAtualizacao: validarAtualizacao,
+    textoTurnos: textoTurnos,
+    textoCarga: textoCarga,
     statusDe: statusDe,
     aceitaCandidaturas: aceitaCandidaturas,
     dataEncerramento: dataEncerramento,

@@ -11,13 +11,15 @@ App.layout = (function () {
 
   var ICONE_LOGO =
     '<svg class="logo-icone" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
-    '<rect x="2" y="2" width="28" height="28" rx="8"></rect>' +
-    '<path d="M9 21.5 16 9l7 12.5M12 17h8"></path></svg>';
+    '<rect x="1" y="1" width="30" height="30" rx="4"></rect>' +
+    '<path d="M9.5 9.5 16 22.5l6.5-13"></path></svg>';
 
-  function linkNav(href, rotulo, pagina) {
-    var atual = document.body.getAttribute('data-pagina') === pagina;
+  function linkNav(href, rotulo, paginas, contador) {
+    var atual = paginas.split(' ').indexOf(document.body.getAttribute('data-pagina')) !== -1;
     return '<a href="' + href + '" class="nav-link' + (atual ? ' ativo' : '') + '"' +
-      (atual ? ' aria-current="page"' : '') + '>' + rotulo + '</a>';
+      (atual ? ' aria-current="page"' : '') + '>' + rotulo +
+      (contador ? ' <span class="nav-contador" title="Atualizações não lidas">' + contador +
+        '<span class="sr-only"> atualizações não lidas</span></span>' : '') + '</a>';
   }
 
   function montarCabecalho() {
@@ -26,15 +28,18 @@ App.layout = (function () {
     var usuario = App.sessao.usuarioAtual();
     var professor = usuario && usuario.perfil === 'professor';
 
-    var nav = linkNav('index.html', 'Oportunidades', 'index');
+    var nav = linkNav('index.html', 'Oportunidades', 'index oportunidade');
     if (professor) {
-      nav += linkNav('painel.html', 'Minhas oportunidades', 'painel');
+      nav += linkNav('painel.html', 'Minhas oportunidades', 'painel candidatos');
+    } else if (usuario) {
+      /* O aluno vê aqui as respostas dos responsáveis, sem depender do e-mail. */
+      nav += linkNav('candidaturas.html', 'Minhas candidaturas', 'candidaturas', App.repositorio.contarNaoLidas(usuario.id));
     }
 
     var areaUsuario;
     if (usuario) {
       areaUsuario =
-        (professor ? '<a href="publicar.html" class="botao botao-destaque botao-pequeno">+ Publicar oportunidade</a>' : '') +
+        (professor ? '<a href="publicar.html" class="botao botao-primario botao-pequeno">Publicar oportunidade</a>' : '') +
         '<div class="usuario">' +
         '<span class="avatar" aria-hidden="true">' + u.escaparHtml(u.iniciais(usuario.nome)) + '</span>' +
         '<span class="usuario-texto"><strong>' + u.escaparHtml(usuario.nome) + '</strong>' +
@@ -48,9 +53,12 @@ App.layout = (function () {
 
     topo.innerHTML =
       '<a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>' +
+      '<div class="faixa-institucional"><div class="container faixa-interna">' +
+      '<span>Universidade Federal do Rio Grande do Sul</span>' +
+      '<span class="faixa-prototipo">Protótipo acadêmico · INF01127</span></div></div>' +
       '<div class="container topo-interno">' +
       '<a href="index.html" class="logo">' + ICONE_LOGO +
-      '<span><strong>Vitrine de Extensão</strong><small>UFRGS · protótipo</small></span></a>' +
+      '<span><strong>Vitrine de Extensão</strong><small>Oportunidades de extensão universitária</small></span></a>' +
       '<button type="button" class="menu-alternar" id="menu-alternar" aria-expanded="false" aria-controls="menu-principal">' +
       '<span class="sr-only">Abrir menu</span><span class="menu-barras" aria-hidden="true"></span></button>' +
       '<div class="menu" id="menu-principal">' +

@@ -1,0 +1,360 @@
+/*
+ * candidaturas.css — página "Minhas candidaturas" do estudante.
+ */
+
+/* ---------- Abas ---------- */
+.barra-abas {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.aba {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: -1px;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--cor-texto-suave);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.aba:hover {
+  color: var(--cor-primaria);
+}
+
+.aba[aria-pressed="true"] {
+  border-bottom-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+.aba-numero {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: #eceff3;
+  color: var(--cor-texto-suave);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.aba[aria-pressed="true"] .aba-numero {
+  background: var(--cor-primaria-clara);
+  color: var(--cor-primaria);
+}
+
+/* ---------- Cartão de candidatura ---------- */
+.lista-candidaturas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cartao-candidatura {
+  padding: 20px 24px;
+  border: 1px solid var(--cor-borda);
+  border-left: 4px solid var(--cor-borda-forte);
+  border-radius: var(--raio-grande);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra);
+  scroll-margin-top: 130px;
+}
+
+.cartao-candidatura.situacao-em-analise { border-left-color: var(--cor-info); }
+.cartao-candidatura.situacao-entrevista { border-left-color: var(--cor-roxo); }
+.cartao-candidatura.situacao-selecionada { border-left-color: var(--cor-sucesso); }
+.cartao-candidatura.situacao-nao-selecionada { border-left-color: var(--cor-erro); }
+
+.cartao-candidatura.destacada {
+  box-shadow: 0 0 0 3px rgba(47, 111, 183, 0.25);
+}
+
+.cartao-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cartao-titulo {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+}
+
+.cartao-titulo a {
+  color: var(--cor-texto);
+  text-decoration: none;
+}
+
+.cartao-titulo a:hover {
+  color: var(--cor-primaria);
+  text-decoration: underline;
+}
+
+.cartao-sub {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+}
+
+.cartao-selos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.selo-novo {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--cor-erro);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ---------- Etapas da seleção ---------- */
+.etapas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etapa;
+}
+
+.etapa {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--cor-texto-fraco);
+}
+
+/* Linha que liga as etapas. */
+.etapa::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--cor-borda);
+  z-index: 0;
+}
+
+.etapa:first-child::before {
+  display: none;
+}
+
+.etapa-marca {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--cor-borda-forte);
+  border-radius: 50%;
+  background: var(--cor-superficie);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.etapa-feita,
+.etapa-atual {
+  color: var(--cor-texto);
+}
+
+.etapa-feita::before,
+.etapa-atual::before,
+.etapa-pulada::before {
+  background: var(--cor-primaria-media);
+}
+
+.etapa-feita .etapa-marca {
+  border-color: var(--cor-primaria-media);
+  background: var(--cor-primaria-media);
+}
+
+.etapa-feita .etapa-marca::after {
+  content: "\2713";
+}
+
+.etapa-pulada .etapa-marca {
+  border-style: dashed;
+  border-color: var(--cor-borda-forte);
+}
+
+.etapa-atual {
+  font-weight: 650;
+}
+
+.etapa-atual .etapa-marca {
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 4px var(--cor-primaria-clara);
+}
+
+.etapa-atual .etapa-marca::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cor-primaria);
+}
+
+.etapa-selecionada .etapa-marca {
+  border-color: var(--cor-sucesso);
+  background: var(--cor-sucesso);
+  box-shadow: 0 0 0 4px var(--cor-sucesso-fundo);
+}
+
+.etapa-selecionada .etapa-marca::after {
+  content: "\2713";
+  width: auto;
+  height: auto;
+  background: none;
+}
+
+.etapa-nao-selecionada .etapa-marca,
+.etapa-desistencia .etapa-marca {
+  border-color: var(--cor-texto-suave);
+  background: var(--cor-texto-suave);
+  box-shadow: 0 0 0 4px #eceff3;
+}
+
+.etapa-nao-selecionada .etapa-marca {
+  border-color: var(--cor-erro);
+  background: var(--cor-erro);
+  box-shadow: 0 0 0 4px var(--cor-erro-fundo);
+}
+
+.etapa-nao-selecionada .etapa-marca::after,
+.etapa-desistencia .etapa-marca::after {
+  content: "\2715";
+  width: auto;
+  height: auto;
+  background: none;
+}
+
+.etapa-selecionada { color: var(--cor-sucesso); }
+.etapa-nao-selecionada { color: var(--cor-erro); }
+
+/* ---------- Mensagem do responsável ---------- */
+.mensagem-responsavel {
+  padding: 14px 16px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie-suave);
+}
+
+.situacao-entrevista .mensagem-responsavel {
+  border-color: #dccff0;
+  background: var(--cor-roxo-fundo);
+}
+
+.situacao-selecionada .mensagem-responsavel {
+  border-color: #c6e2d2;
+  background: var(--cor-sucesso-fundo);
+}
+
+.mensagem-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+}
+
+.mensagem-cabecalho span {
+  color: var(--cor-texto-suave);
+}
+
+.mensagem-texto {
+  margin: 0;
+  font-size: 0.925rem;
+}
+
+.aguardando {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+/* ---------- Histórico e rodapé ---------- */
+.detalhes-historico {
+  margin-top: 14px;
+}
+
+.detalhes-historico summary {
+  cursor: pointer;
+  color: var(--cor-primaria-media);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.minha-mensagem {
+  margin: 12px 0 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+}
+
+.cartao-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.cartao-datas {
+  color: var(--cor-texto-suave);
+  font-size: 0.8rem;
+}
+
+.cartao-acoes {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 860px) {
+  .cartao-candidatura {
+    padding: 16px;
+  }
+
+  .cartao-cabecalho {
+    flex-direction: column;
+  }
+
+  .cartao-selos {
+    justify-content: flex-start;
+  }
+
+  .etapa-rotulo {
+    font-size: 0.7rem;
+  }
+
+  .barra-abas {
+    overflow-x: auto;
+  }
+
+  .aba {
+    flex-shrink: 0;
+  }
+}

@@ -14,11 +14,11 @@
   if (!usuario) { return; }
 
   var form = u.$('#form-oportunidade');
-  var CAMPOS = ['titulo', 'descricao', 'requisitos', 'area', 'turno', 'modalidade', 'cargaHoraria', 'vagas',
+  var CAMPOS = ['titulo', 'descricao', 'requisitos', 'area', 'turnos', 'modalidade', 'cargaHoraria', 'vagas',
     'tipoRemuneracao', 'remuneracao', 'inicioInscricoes', 'fimInscricoes'];
   var ROTULOS = {
     titulo: 'Título', descricao: 'Descrição', requisitos: 'Requisitos', area: 'Área temática',
-    turno: 'Turno', modalidade: 'Modalidade', cargaHoraria: 'Carga horária', vagas: 'Vagas',
+    turnos: 'Turnos', modalidade: 'Modalidade', cargaHoraria: 'Carga horária', vagas: 'Vagas',
     tipoRemuneracao: 'Remuneração', remuneracao: 'Valor da bolsa',
     inicioInscricoes: 'Início das inscrições', fimInscricoes: 'Término das inscrições'
   };
@@ -46,10 +46,11 @@
     u.$('#subtitulo-pagina').textContent = 'As alterações aparecem para os estudantes assim que forem salvas.';
     u.$('#botao-publicar').textContent = 'Salvar alterações';
 
-    ['titulo', 'descricao', 'requisitos', 'area', 'turno', 'modalidade', 'cargaHoraria', 'vagas',
+    ['titulo', 'descricao', 'requisitos', 'area', 'modalidade', 'cargaHoraria', 'vagas',
       'inicioInscricoes', 'fimInscricoes'].forEach(function (campo) {
       u.$('#' + campo).value = original[campo];
     });
+    u.$$('input[name="turnos"]').forEach(function (el) { el.checked = original.turnos.indexOf(el.value) !== -1; });
     var bolsa = original.remuneracao > 0;
     u.$(bolsa ? '#rem-bolsa' : '#rem-voluntaria').checked = true;
     if (bolsa) { u.$('#remuneracao').value = original.remuneracao; }
@@ -71,7 +72,7 @@
       descricao: u.$('#descricao').value,
       requisitos: u.$('#requisitos').value,
       area: u.$('#area').value,
-      turno: u.$('#turno').value,
+      turnos: u.$$('input[name="turnos"]:checked').map(function (el) { return el.value; }),
       modalidade: u.$('#modalidade').value,
       cargaHoraria: u.$('#cargaHoraria').value,
       vagas: u.$('#vagas').value,
@@ -84,13 +85,15 @@
 
   /* ---------- Feedback visual ---------- */
   function elementoDoCampo(campo) {
-    return campo === 'tipoRemuneracao' ? u.$('#rem-voluntaria') : u.$('#' + campo);
+    if (campo === 'tipoRemuneracao') { return u.$('#rem-voluntaria'); }
+    if (campo === 'turnos') { return u.$('#turno-0'); }
+    return u.$('#' + campo);
   }
 
   function marcarErro(campo, mensagem) {
     var erro = u.$('#erro-' + campo);
     if (erro) { erro.textContent = mensagem || ''; }
-    var alvo = campo === 'tipoRemuneracao' ? u.$('#tipoRemuneracao') : u.$('#' + campo);
+    var alvo = u.$('#' + campo);
     if (alvo) {
       alvo.classList.toggle('invalido', Boolean(mensagem));
       if (mensagem) { alvo.setAttribute('aria-invalid', 'true'); } else { alvo.removeAttribute('aria-invalid'); }
@@ -148,7 +151,7 @@
       titulo: dados.titulo.trim(),
       descricao: dados.descricao.trim(),
       area: dados.area,
-      turno: dados.turno,
+      turnos: dados.turnos,
       modalidade: dados.modalidade,
       cargaHoraria: Number(dados.cargaHoraria) || 0,
       remuneracao: dados.tipoRemuneracao === 'bolsa' ? Number(dados.remuneracao) || 0 : 0,
@@ -220,7 +223,10 @@
 
   /* ---------- Início ---------- */
   preencherSelect('area', d.AREAS, 'Selecione a área');
-  preencherSelect('turno', d.TURNOS, 'Selecione o turno');
+  u.$('#opcoes-turno').innerHTML = d.TURNOS.map(function (t, i) {
+    return '<label class="opcao-turno" for="turno-' + i + '"><input type="checkbox" id="turno-' + i +
+      '" name="turnos" value="' + t + '"><span>' + t + '</span></label>';
+  }).join('');
   preencherSelect('modalidade', d.MODALIDADES, 'Selecione a modalidade');
 
   if (idEdicao) {

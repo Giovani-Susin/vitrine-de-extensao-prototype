@@ -18,23 +18,26 @@
   function renderizarIndicadores(lista) {
     var cont = { aberta: 0, 'em-breve': 0, encerrada: 0 };
     var candidaturas = 0;
+    var pendentes = 0;
     lista.forEach(function (op) {
+      var resumo = repo.resumoCandidaturas(op.id);
       cont[d.statusDe(op)] += 1;
-      candidaturas += repo.contarCandidaturas(op.id);
+      candidaturas += resumo.total;
+      pendentes += resumo.pendentes;
     });
     var itens = [
-      { valor: lista.length, rotulo: 'publicadas' },
+      { valor: lista.length, rotulo: 'oportunidades publicadas' },
       { valor: cont.aberta, rotulo: 'com inscrições abertas' },
-      { valor: cont.encerrada, rotulo: 'encerradas' },
-      { valor: candidaturas, rotulo: 'candidaturas recebidas' }
+      { valor: candidaturas, rotulo: 'candidaturas recebidas' },
+      { valor: pendentes, rotulo: 'aguardando sua resposta', alerta: pendentes > 0 }
     ];
     u.$('#indicadores').innerHTML = itens.map(function (i) {
-      return '<li class="indicador"><strong>' + i.valor + '</strong><span>' + i.rotulo + '</span></li>';
+      return '<li class="indicador' + (i.alerta ? ' indicador-alerta' : '') + '"><strong>' + i.valor + '</strong><span>' + i.rotulo + '</span></li>';
     }).join('');
   }
 
   function acoesDe(op, status) {
-    var html = '<a class="botao botao-secundario botao-pequeno" href="oportunidade.html?id=' + op.id + '">Ver</a>' +
+    var html = '<a class="botao botao-secundario botao-pequeno" href="candidatos.html?id=' + op.id + '">Candidatos</a>' +
       '<a class="botao botao-secundario botao-pequeno" href="publicar.html?id=' + op.id + '">Editar</a>';
     if (status === d.STATUS.ENCERRADA) {
       html += '<button type="button" class="botao botao-primario botao-pequeno" data-acao="reativar" data-id="' + op.id + '">Reativar</button>';
@@ -53,15 +56,16 @@
     u.$('#corpo-tabela').innerHTML = lista.map(function (op) {
       var status = d.statusDe(op);
       var prazo = d.textoPrazo(op);
-      var total = repo.contarCandidaturas(op.id);
+      var resumo = repo.resumoCandidaturas(op.id);
       return '<tr>' +
         '<td data-rotulo="Oportunidade"><a class="tabela-titulo" href="oportunidade.html?id=' + op.id + '">' +
         u.escaparHtml(op.titulo) + '</a><span class="tabela-sub">' + comp.tagArea(op.area) + '</span></td>' +
         '<td data-rotulo="Situação">' + comp.seloStatus(status) + '</td>' +
         '<td data-rotulo="Inscrições">' + u.formatarData(op.inicioInscricoes) + ' a ' + u.formatarData(op.fimInscricoes) +
         '<span class="tabela-sub' + (prazo.urgente ? ' prazo-urgente' : '') + '">' + u.escaparHtml(prazo.texto) + '</span></td>' +
-        '<td data-rotulo="Candidaturas"><span class="numero-candidaturas">' + total + '</span>' +
-        '<span class="tabela-sub">' + op.vagas + (op.vagas === 1 ? ' vaga' : ' vagas') + '</span></td>' +
+        '<td data-rotulo="Candidaturas"><a class="numero-candidaturas" href="candidatos.html?id=' + op.id + '">' + resumo.total + '</a>' +
+        (resumo.pendentes ? '<span class="pendentes">' + resumo.pendentes + ' sem resposta</span>' : '') +
+        '<span class="tabela-sub">' + resumo.selecionadas + ' de ' + op.vagas + (op.vagas === 1 ? ' vaga preenchida' : ' vagas preenchidas') + '</span></td>' +
         '<td class="tabela-acoes">' + acoesDe(op, status) + '</td>' +
         '</tr>';
     }).join('');

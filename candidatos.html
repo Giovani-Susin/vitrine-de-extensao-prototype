@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Candidatos de uma oportunidade de extensão.">
+  <title>Candidatos · Vitrine de Extensão</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/candidatos.css">
+  <script src="js/shared/util.js" defer></script>
+  <script src="js/shared/dominio.js" defer></script>
+  <script src="js/shared/repositorio.js" defer></script>
+  <script src="js/shared/sessao.js" defer></script>
+  <script src="js/shared/componentes.js" defer></script>
+  <script src="js/shared/layout.js" defer></script>
+  <script src="js/candidatos.js" defer></script>
+</head>
+<body data-pagina="candidatos">
+  <header id="topo" class="topo"></header>
+
+  <main id="conteudo" class="container pagina-candidatos">
+    <a class="link-voltar" href="painel.html">&larr; Minhas oportunidades</a>
+
+    <div id="nao-encontrada" class="estado-vazio" hidden>
+      <h1>Oportunidade não encontrada</h1>
+      <p id="nao-encontrada-texto">Ela não existe ou não está entre as suas publicações.</p>
+      <a class="botao botao-primario" href="painel.html">Voltar ao painel</a>
+    </div>
+
+    <div id="conteudo-candidatos" hidden>
+      <div class="cabecalho-candidatos">
+        <div>
+          <p class="sobretitulo">Candidatos</p>
+          <h1 id="titulo-oportunidade"></h1>
+          <p class="resumo-oportunidade" id="resumo-oportunidade"></p>
+        </div>
+        <a id="link-oportunidade" class="botao botao-secundario" href="#">Ver página da oportunidade</a>
+      </div>
+
+      <p class="aviso aviso-info">Cada mudança de situação e cada mensagem aparecem para o estudante em <strong>Minhas candidaturas</strong>. Não é preciso responder por e-mail.</p>
+
+      <div class="barra-filtro">
+        <label for="filtro-situacao">Mostrar</label>
+        <select id="filtro-situacao"></select>
+      </div>
+
+      <ul id="lista-candidatos" class="lista-candidatos"></ul>
+
+      <div id="sem-candidatos" class="estado-vazio" hidden>
+        <h2 id="sem-candidatos-titulo">Nenhuma candidatura ainda</h2>
+        <p>As candidaturas aparecem aqui assim que os estudantes se inscreverem.</p>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="dialogo-atualizar" class="dialogo dialogo-largo" aria-labelledby="titulo-atualizar">
+    <form id="form-atualizar" class="dialogo-conteudo" novalidate>
+      <h2 id="titulo-atualizar" class="dialogo-titulo">Atualizar candidatura</h2>
+      <p class="dialogo-texto">Candidato(a): <strong id="atualizar-nome"></strong> · situação atual: <span id="atualizar-atual"></span></p>
+      <fieldset class="campo">
+        <legend>Nova situação</legend>
+        <div id="opcoes-situacao" class="opcoes-situacao"></div>
+      </fieldset>
+      <div class="campo">
+        <label for="nota">Mensagem para o estudante <span id="nota-obrigatoria" class="obrigatorio" hidden>*</span></label>
+        <textarea id="nota" rows="4" maxlength="600" aria-describedby="nota-ajuda erro-atualizar"></textarea>
+        <small id="nota-ajuda" class="ajuda">O estudante lê esta mensagem na plataforma.</small>
+      </div>
+      <p class="erro-campo" id="erro-atualizar" role="alert"></p>
+      <div class="dialogo-acoes">
+        <button type="button" id="cancelar-atualizar" class="botao botao-secundario">Cancelar</button>
+        <button type="submit" class="botao botao-primario">Salvar e avisar o estudante</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer id="rodape" class="rodape"></footer>
+</body>
+</html>

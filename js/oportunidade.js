@@ -48,12 +48,21 @@
     var usuario = App.sessao.usuarioAtual();
     var acoes = u.$('#acoes');
     var html = '';
+    var candidatura = usuario && usuario.perfil === 'aluno' ? repo.obterCandidaturaDoAluno(op.id, usuario.id) : null;
 
     if (usuario && usuario.perfil === 'professor' && usuario.id === op.responsavelId) {
       var total = repo.contarCandidaturas(op.id);
       html += '<p class="acoes-ajuda">Você é o responsável. <strong>' + total + '</strong> candidatura' + (total === 1 ? '' : 's') + ' recebida' + (total === 1 ? '' : 's') + '.</p>' +
-        '<a class="botao botao-primario bloco" href="publicar.html?id=' + op.id + '">Editar oportunidade</a>' +
-        '<a class="botao botao-secundario bloco" href="painel.html">Ir para minhas oportunidades</a>';
+        '<a class="botao botao-primario bloco" href="candidatos.html?id=' + op.id + '">Ver candidatos</a>' +
+        '<a class="botao botao-secundario bloco" href="publicar.html?id=' + op.id + '">Editar oportunidade</a>';
+    } else if (candidatura) {
+      /* O aluno acompanha a candidatura pela plataforma, sem depender do e-mail. */
+      html += '<div class="minha-candidatura">' +
+        '<p class="minha-candidatura-rotulo">Sua candidatura</p>' +
+        comp.seloCandidatura(candidatura.situacao) +
+        '<p class="acoes-ajuda">Enviada em ' + u.formatarData(candidatura.criadaEm) +
+        '. As respostas do responsável aparecem em Minhas candidaturas.</p></div>' +
+        '<a class="botao botao-primario bloco" href="candidaturas.html#candidatura-' + candidatura.id + '">Acompanhar candidatura</a>';
     } else if (status === d.STATUS.ENCERRADA) {
       html += botaoDesabilitado('Inscrições encerradas', 'Não é mais possível se candidatar.');
     } else if (status === d.STATUS.EM_BREVE) {
@@ -64,9 +73,6 @@
         '<p class="acoes-ajuda">Você pode consultar sem login, mas precisa entrar para se candidatar.</p>';
     } else if (usuario.perfil !== 'aluno') {
       html += botaoDesabilitado('Candidatar-se', 'Apenas estudantes podem se candidatar.');
-    } else if (repo.jaCandidatou(op.id, usuario.id)) {
-      html += '<p class="confirmacao">&#10003; Candidatura enviada</p>' +
-        '<p class="acoes-ajuda">O responsável entrará em contato pelo seu e-mail institucional.</p>';
     } else {
       html += '<button type="button" class="botao botao-primario bloco" id="botao-candidatar">Candidatar-se</button>';
     }
@@ -103,9 +109,9 @@
     u.$('#det-descricao').textContent = op.descricao;
     u.$('#det-requisitos').textContent = op.requisitos;
     u.$('#det-periodo').textContent = u.formatarData(op.inicioInscricoes) + ' a ' + u.formatarData(op.fimInscricoes);
-    u.$('#det-turno').textContent = op.turno;
+    u.$('#det-turno').textContent = d.textoTurnos(op);
     u.$('#det-modalidade').textContent = op.modalidade;
-    u.$('#det-carga').textContent = op.cargaHoraria + ' horas';
+    u.$('#det-carga').textContent = d.textoCarga(op);
     u.$('#det-remuneracao').textContent = d.textoRemuneracao(op);
     u.$('#det-vagas').textContent = op.vagas;
 
@@ -126,7 +132,7 @@
     /* O repositório revalida o prazo no momento do envio (situação-limite). */
     var resultado = repo.candidatar(id, usuario.id, u.$('#mensagem-candidatura').value);
     if (resultado.ok) {
-      u.toast('Candidatura enviada com sucesso!', 'sucesso');
+      u.toast('Candidatura enviada! Acompanhe o andamento em Minhas candidaturas.', 'sucesso');
     } else {
       u.toast(resultado.erro, 'erro');
     }
