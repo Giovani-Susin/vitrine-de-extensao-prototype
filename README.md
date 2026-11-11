@@ -29,22 +29,6 @@ python -m http.server 8000
 
 e acesse `http://localhost:8000`. Os dados ficam no `localStorage` do navegador.
 
-### Roteiro rápido de demonstração
-
-1. Na busca, digite "museu", depois filtre por área **Cultura** e remova os filtros pelos chips.
-2. Busque um termo sem resultado ("xyz") para ver o estado vazio.
-3. Clique em **Entrar** → escolha uma professora → **+ Publicar oportunidade**.
-4. Envie o formulário vazio (resumo de erros) e depois com término antes do início
-   ("A data de início não pode ser após a data de término.").
-5. Publique com início = término (situação-limite: 1 dia de inscrições).
-6. Em **Minhas oportunidades**, encerre e reative uma oportunidade. Entre como **Profa. Marina Costa**,
-   abra **Candidatos** de "Oficinas de programação" e mude a situação de alguém, escrevendo uma mensagem.
-7. Saia e entre como **Ana Souza** (estudante). O menu **Minhas candidaturas** mostra um contador de novidades;
-   lá aparecem as etapas, a mensagem do responsável e o histórico. Candidate-se a outra oportunidade
-   aberta e desista de uma candidatura.
-8. No rodapé, em **Ferramentas de demonstração**, mude a data de referência para
-   ver oportunidades encerrarem sozinhas. **Restaurar dados de exemplo** volta ao estado inicial.
-
 ## Organização do código
 
 Regras seguidas: uma página por arquivo HTML, nenhum CSS ou JS inline,
