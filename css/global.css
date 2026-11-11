@@ -236,31 +236,45 @@ mark {
   line-height: 1.2;
 }
 
+/* Marca: emblema + nome em serifa, como os brasões e assinaturas acadêmicas. */
+.logo-texto {
+  padding-left: 12px;
+  border-left: 1px solid var(--cor-borda);
+}
+
 .logo strong {
-  font-size: 1.05rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   color: var(--cor-primaria);
 }
 
 .logo small {
+  margin-top: 2px;
   color: var(--cor-texto-suave);
-  font-size: 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .logo-icone {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
 }
 
-.logo-icone rect {
+.logo-brasao {
   fill: var(--cor-primaria);
 }
 
-.logo-icone path {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2.4;
-  stroke-linecap: round;
+.logo-predio {
+  fill: #fff;
+}
+
+.logo-detalhe {
+  fill: #c9a33b;
 }
 
 .menu {

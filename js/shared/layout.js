@@ -9,10 +9,21 @@ App.layout = (function () {
 
   var u = App.util;
 
+  /* Emblema original: brasão com a fachada clássica de um prédio universitário. */
   var ICONE_LOGO =
-    '<svg class="logo-icone" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
-    '<rect x="1" y="1" width="30" height="30" rx="4"></rect>' +
-    '<path d="M9.5 9.5 16 22.5l6.5-13"></path></svg>';
+    '<svg class="logo-icone" viewBox="0 0 40 40" aria-hidden="true" focusable="false">' +
+    '<path class="logo-brasao" d="M20 1.5 36.5 6.5V19c0 9.6-6.8 16.3-16.5 19.5C10.3 35.3 3.5 28.6 3.5 19V6.5Z"></path>' +
+    '<g class="logo-predio">' +
+    '<path d="M20 8.5 30 14H10Z"></path>' +
+    '<rect x="10.5" y="15" width="19" height="2"></rect>' +
+    '<rect x="12" y="18" width="2.4" height="8"></rect>' +
+    '<rect x="16.5" y="18" width="2.4" height="8"></rect>' +
+    '<rect x="21.1" y="18" width="2.4" height="8"></rect>' +
+    '<rect x="25.6" y="18" width="2.4" height="8"></rect>' +
+    '<rect x="10" y="27" width="20" height="2"></rect>' +
+    '</g>' +
+    '<rect class="logo-detalhe" x="14" y="31" width="12" height="1.6" rx="0.8"></rect>' +
+    '</svg>';
 
   function linkNav(href, rotulo, paginas, contador) {
     var atual = paginas.split(' ').indexOf(document.body.getAttribute('data-pagina')) !== -1;
@@ -58,7 +69,7 @@ App.layout = (function () {
       '<span class="faixa-prototipo">Protótipo acadêmico · INF01127</span></div></div>' +
       '<div class="container topo-interno">' +
       '<a href="index.html" class="logo">' + ICONE_LOGO +
-      '<span><strong>Vitrine de Extensão</strong><small>Oportunidades de extensão universitária</small></span></a>' +
+      '<span class="logo-texto"><strong>Vitrine de Extensão</strong><small>Extensão universitária</small></span></a>' +
       '<button type="button" class="menu-alternar" id="menu-alternar" aria-expanded="false" aria-controls="menu-principal">' +
       '<span class="sr-only">Abrir menu</span><span class="menu-barras" aria-hidden="true"></span></button>' +
       '<div class="menu" id="menu-principal">' +
