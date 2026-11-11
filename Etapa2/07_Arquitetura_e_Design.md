@@ -419,6 +419,7 @@ flowchart LR
 
 ### Linguagem visual
 
+- **Marca:** emblema original em forma de brasão com a fachada clássica de um prédio universitário (colunas e frontão) e o nome "Vitrine de Extensão" em fonte serifada. Não usa a logo oficial da UFRGS. O arquivo `img/logo.svg` também serve de ícone da aba.
 - **Estilo institucional:** faixa superior com o nome da universidade, azul-marinho `#1D3A5F` como cor principal, fundo cinza-claro e bordas finas. A cor aparece só para **informar** (situação, prazo, bolsa), nunca como decoração.
 - **Situação sempre com cor e texto:** verde "Inscrições abertas"/"Selecionada", azul "Em breve"/"Em análise", roxo "Entrevista agendada", vermelho "Não selecionada" e prazo urgente (≤ 3 dias), cinza "Encerrada"/"Enviada"/"Desistência".
 - **Card no formato do Mural de Bolsas:** título no padrão "Bolsa de extensão | Projeto", responsável e unidade, descrição curta e um rodapé com horas semanais, turnos ("manhã/tarde") e valor ("R$ 700,00") ou "Voluntária".
