@@ -56,3 +56,29 @@ As camadas espelham o diagrama de pacotes da etapa 1:
 `dominio` (`dominio.js`) ← `persistencia` (`repositorio.js`).
 
 Pessoas e projetos são fictícios; as unidades citadas são da UFRGS.
+
+## Roteiro de demonstração
+
+Execute o servidor local indicado acima, abra `http://localhost:8000` e percorra os três fluxos. O login é simulado; use o perfil indicado em cada etapa. Para dados limpos, remova os dados do site no navegador ou use um perfil novo. A simulação de data fica no rodapé das páginas.
+
+### 1. Estudante — busca e filtragem (F2)
+
+1. Em `index.html`, sem entrar, busque por um termo e combine-o com filtros laterais (por exemplo, área e turno). Escolha uma ordenação à parte.
+2. Remova um chip e depois use **Limpar todos** para mostrar que os filtros podem ser revertidos; faça uma busca por um termo inexistente para exibir o estado vazio.
+3. Abra uma oportunidade aberta e confira a ação de candidatura. Volte e abra uma oportunidade encerrada: os detalhes continuam disponíveis e a candidatura fica bloqueada.
+
+### 2. Professor/pesquisador — publicação e gerenciamento (F1)
+
+1. Acesse `login.html` e escolha o perfil de professor/pesquisador.
+2. Em `publicar.html`, tente publicar com os campos obrigatórios vazios; mostre o resumo de erros. Depois informe uma data final anterior à data inicial e confira a validação.
+3. Preencha os dados válidos e observe a pré-visualização do card mudar junto ao formulário. Publique e abra `painel.html`.
+4. No painel, edite a oportunidade, encerre-a antecipadamente e use **Reativar** com uma nova data final.
+
+### 3. Candidatura e acompanhamento — referência da aula + diferencial
+
+1. Como estudante, abra uma oportunidade aberta e envie uma candidatura pelo modal.
+2. Acesse `candidaturas.html` para acompanhar etapas, mensagens e histórico.
+3. Entre como professor e abra `candidatos.html`. Atualize a situação de um inscrito e registre uma mensagem; retorne à visão do estudante para mostrar a atualização.
+4. No rodapé, abra a ferramenta de simulação de data e escolha outra data de referência para demonstrar mudanças automáticas de prazo.
+
+As capturas e a narrativa visual dessas jornadas estão em [Etapa 2, seção 7.10](Etapa2/07_Arquitetura_e_Design.md#710-jornada-do-usuário--fotos-do-protótipo).

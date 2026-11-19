@@ -431,4 +431,53 @@ flowchart LR
 - **Componentes reutilizados:** card de oportunidade (busca e pré-visualização), selos de situação da oportunidade e da candidatura, etiqueta de área, indicadores, histórico da candidatura, toast, diálogo de confirmação.
 - **Feedback:** toda ação tem resposta visível (toast, mensagem no campo, estado vazio ou aviso).
 
-O protótipo navegável está na pasta `prototipo/` (ver `prototipo/README.md` para o roteiro de demonstração).
+O protótipo navegável está na raiz do repositório. O roteiro para apresentá-lo está no [README](../README.md), e a jornada visual com as capturas está na seção seguinte.
+
+## 7.10 Jornada do usuário — fotos do protótipo
+
+As capturas abaixo registram os estados principais das três jornadas. O protótipo é demonstrativo: a autenticação é simulada e os dados são persistidos no `localStorage` do navegador. A data do rodapé permite demonstrar prazos sem depender do calendário real.
+
+### 7.10.1 Estudante — busca e filtragem (F2)
+
+1. **Busca pública:** o estudante chega a `index.html` sem autenticação e vê as oportunidades disponíveis. A busca textual pode ser combinada com as opções do painel lateral; a ordenação permanece em um controle separado.
+2. **Refinamento reversível:** cada critério ativo aparece como chip. O estudante pode remover critérios individualmente ou usar **Limpar todos**, que restaura a lista sem apagar a consulta digitada.
+3. **Estado vazio:** uma consulta sem correspondências comunica que nenhum resultado foi encontrado e oferece caminho para ajustar ou limpar os critérios.
+4. **Decisão informada:** em `oportunidade.html`, uma vaga aberta apresenta a ação de candidatura. Uma vaga encerrada continua visível para consulta, mas informa o encerramento e bloqueia o envio de candidatura.
+
+| Estado | Captura |
+| --- | --- |
+| Busca textual combinada com filtros, ordenação e chips ativos | ![Busca textual com filtros e chips ativos](capturas/01-busca-inicial.png) |
+| Busca inicial sem filtros ativos | ![Busca inicial sem filtros ativos](capturas/14-busca-inicial-sem-filtros.png) |
+| Busca sem resultados | ![Estado vazio da busca](capturas/02-busca-sem-resultados.png) |
+| Detalhe de oportunidade aberta | ![Detalhes de oportunidade aberta](capturas/03-detalhe-aberto.png) |
+| Detalhe encerrado com candidatura bloqueada | ![Detalhes de oportunidade encerrada](capturas/04-detalhe-encerrado.png) |
+
+### 7.10.2 Professor/pesquisador — publicação e gerenciamento (F1)
+
+1. **Acesso simulado:** em `login.html`, escolhe-se o perfil de professor/pesquisador. A simulação identifica o papel e retorna ao fluxo de publicação.
+2. **Preenchimento acompanhado:** em `publicar.html`, o card de pré-visualização acompanha os dados preenchidos. Ao tentar publicar sem preencher os obrigatórios, o resumo de erros aponta os campos a corrigir; uma data final anterior à inicial também é rejeitada.
+3. **Publicação e gestão:** após corrigir os dados, a confirmação de sucesso leva ao gerenciamento em `painel.html`. Ali o responsável pode editar a oportunidade, encerrá-la antes do prazo ou reativá-la informando uma nova data final.
+
+| Estado | Captura |
+| --- | --- |
+| Login simulado como professor | ![Login simulado com perfis de professor](capturas/05-login-professor.png) |
+| Formulário e pré-visualização em tempo real | ![Formulário preenchido e pré-visualização](capturas/06-formulario-e-previa.png) |
+| Resumo de erros ao publicar com campos vazios | ![Resumo de erros com campos vazios](capturas/07-erros-validacao.png) |
+| Validação de data final anterior ao início | ![Erro ao informar término anterior ao início](capturas/15-data-final-anterior.png) |
+| Publicação concluída e painel de gerenciamento | ![Oportunidade publicada no painel de gerenciamento](capturas/08-publicacao-no-painel.png) |
+| Modal de reativação com nova data | ![Modal de reativação de inscrições](capturas/09-modal-reativacao.png) |
+
+### 7.10.3 Jornada completa de candidatura e acompanhamento
+
+1. **Envio pelo estudante:** a partir do detalhe de uma oportunidade aberta, o estudante abre o modal, escreve a mensagem de apresentação e confirma a candidatura.
+2. **Acompanhamento:** em `candidaturas.html`, acompanha as etapas da seleção, as mensagens do responsável e o histórico registrado na plataforma.
+3. **Avaliação pelo responsável:** em `candidatos.html`, o professor vê os inscritos e atualiza a situação com uma mensagem que passa a integrar o acompanhamento do estudante.
+4. **Demonstração de prazos:** a ferramenta de simulação de data no rodapé permite avançar ou retroceder a data de referência e observar oportunidades abrindo ou encerrando automaticamente.
+
+| Estado | Captura |
+| --- | --- |
+| Modal para enviar candidatura | ![Modal de envio de candidatura](capturas/10-modal-candidatura.png) |
+| Etapas, mensagens e histórico do estudante | ![Acompanhamento de candidaturas do estudante](capturas/11-acompanhamento-estudante.png) |
+| Avaliação de inscritos pelo professor | ![Lista de candidatos para avaliação](capturas/12-avaliacao-candidatos.png) |
+| Modal de atualização da situação com mensagem ao estudante | ![Modal do professor para atualizar a situação e escrever uma mensagem](capturas/16-modal-atualizacao-candidatura.png) |
+| Simulador de data no rodapé | ![Ferramenta de simulação da data de referência](capturas/13-simulador-data.png) |
