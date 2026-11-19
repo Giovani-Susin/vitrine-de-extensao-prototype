@@ -18,7 +18,7 @@ O enunciado pede **pelo menos duas ferramentas** de GenAI, usadas **depois** de 
 | Data | 10/11/2026 | 10/11/2026 |
 | Estratégia | Revisor crítico: comparar artefatos entre si, procurar contradições, omissões e problemas de modelagem | Spec-Driven: constituição → spec → clarify → plano → tarefas → implementação → análise (item 10) |
 | Contexto fornecido | PDF da etapa 1 (texto + 7 diagramas UML) e enunciado do trabalho | O mesmo, mais as regras de código do grupo (uma página por HTML, sem CSS/JS inline, um CSS e um JS por página, CSS global, JS compartilhado) |
-| Resultado | 17 achados (9.2) | Itens 7 e 10, protótipo em `prototipo/` |
+| Resultado | 17 achados (9.2) | Itens 7 e 10, protótipo na raiz do repositório |
 
 ### Prompt do E1 (reutilizar no E3)
 

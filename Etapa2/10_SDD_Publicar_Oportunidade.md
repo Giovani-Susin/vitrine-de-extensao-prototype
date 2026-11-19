@@ -146,7 +146,7 @@ Esta fase foi a que mais gerou valor. Lendo a etapa 1 com olhar de "especificaç
 
 ## 10.5 Implement — construção e testes
 
-A implementação foi feita com apoio de IA (Claude) a partir dos artefatos acima: o prompt de implementação continha a constituição, a spec, as decisões do Clarify, o plano e a lista de tarefas. Os roteiros abaixo foram executados por script no navegador; **o grupo ainda deve revisar o código e repetir o roteiro manualmente antes da entrega**. O resultado está em `prototipo/` (repositório git próprio).
+A implementação foi feita com apoio de IA (Claude) a partir dos artefatos acima: o prompt de implementação continha a constituição, a spec, as decisões do Clarify, o plano e a lista de tarefas. Os roteiros abaixo foram executados por script no navegador; **o grupo ainda deve revisar o código e repetir o roteiro manualmente antes da entrega**. O protótipo está na raiz deste repositório.
 
 ### Execução dos testes (roteiros no navegador, 10/11/2026)
 
@@ -166,6 +166,10 @@ A implementação foi feita com apoio de IA (Claude) a partir dos artefatos acim
 | CA-12 | Professor p2 chama `salvar` em oportunidade de p1 | Recusado: "Apenas o responsável pode editar esta oportunidade." | ✅ |
 | CA-13 | Estudante abre `publicar.html` | Redirecionado à busca com aviso "Esta área é exclusiva para professores e pesquisadores." | ✅ |
 | extra | Prazo vence com o diálogo de candidatura aberto (teste-limite da etapa 1) | "O prazo de inscrição desta oportunidade terminou. Sua candidatura não foi enviada." | ✅ |
+
+**Evidência visual do CA-03 — término anterior ao início:**
+
+![Mensagem de validação quando o término das inscrições antecede o início](capturas/15-data-final-anterior.png)
 
 ---
 
