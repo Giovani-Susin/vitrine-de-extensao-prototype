@@ -153,6 +153,23 @@
   background: var(--cor-fundo);
 }
 
+/* Filtros numéricos: valor mínimo da bolsa e limite de horas semanais. */
+.campo-filtro {
+  clear: both;
+  margin-top: 8px;
+}
+
+.campo-filtro label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+}
+
+.campo-filtro input {
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+
 /* Turno e modalidade como botões segmentados. */
 .opcoes-pilulas {
   flex-direction: row;

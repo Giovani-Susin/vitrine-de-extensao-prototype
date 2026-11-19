@@ -26,13 +26,17 @@
   function lerDaUrl() {
     var p = new URLSearchParams(window.location.search);
     var padrao = d.filtroPadrao();
+    var remuneracao = valorPermitido(p.get('remuneracao'), d.REMUNERACOES, padrao.remuneracao);
     return {
       termo: (p.get('q') || '').slice(0, 100),
       situacao: valorPermitido(p.get('situacao'), d.SITUACOES, padrao.situacao),
-      areas: lista(p.get('area'), d.AREAS),
+      /* Área repete o parâmetro na URL, porque alguns nomes têm vírgula. */
+      areas: p.getAll('area').filter(function (a) { return d.AREAS.indexOf(a) !== -1; }),
       turnos: lista(p.get('turno'), d.TURNOS),
       modalidades: lista(p.get('modalidade'), d.MODALIDADES),
-      remuneracao: valorPermitido(p.get('remuneracao'), d.REMUNERACOES, padrao.remuneracao),
+      remuneracao: remuneracao,
+      bolsaMinima: remuneracao === 'bolsa' ? d.numeroDeFiltro(p.get('bolsaMin'), d.LIMITES.bolsaFiltroMax) : 0,
+      cargaMaxima: d.numeroDeFiltro(p.get('cargaMax'), d.LIMITES.cargaMax),
       ordem: valorPermitido(p.get('ordem'), d.ORDENACOES, padrao.ordem)
     };
   }
@@ -42,10 +46,12 @@
     var p = new URLSearchParams();
     if (estado.termo) { p.set('q', estado.termo); }
     if (estado.situacao !== padrao.situacao) { p.set('situacao', estado.situacao); }
-    if (estado.areas.length) { p.set('area', estado.areas.join(',')); }
+    estado.areas.forEach(function (a) { p.append('area', a); });
     if (estado.turnos.length) { p.set('turno', estado.turnos.join(',')); }
     if (estado.modalidades.length) { p.set('modalidade', estado.modalidades.join(',')); }
     if (estado.remuneracao !== padrao.remuneracao) { p.set('remuneracao', estado.remuneracao); }
+    if (estado.bolsaMinima) { p.set('bolsaMin', estado.bolsaMinima); }
+    if (estado.cargaMaxima) { p.set('cargaMax', estado.cargaMaxima); }
     if (estado.ordem !== padrao.ordem) { p.set('ordem', estado.ordem); }
     var consulta = p.toString();
     var url = 'index.html' + (consulta ? '?' + consulta : '');
@@ -92,6 +98,9 @@
     u.$$('input[name="area"]').forEach(function (el) { el.checked = estado.areas.indexOf(el.value) !== -1; });
     u.$$('input[name="turno"]').forEach(function (el) { el.checked = estado.turnos.indexOf(el.value) !== -1; });
     u.$$('input[name="modalidade"]').forEach(function (el) { el.checked = estado.modalidades.indexOf(el.value) !== -1; });
+    u.$('#campo-bolsa-minima').hidden = estado.remuneracao !== 'bolsa';
+    u.$('#bolsa-minima').value = estado.bolsaMinima || '';
+    u.$('#carga-maxima').value = estado.cargaMaxima || '';
     u.$('#ordenacao').value = estado.ordem;
   }
 
@@ -114,6 +123,12 @@
     if (estado.remuneracao !== padrao.remuneracao) {
       chips.push({ tipo: 'remuneracao', rotulo: rotuloDe(d.REMUNERACOES, estado.remuneracao) });
     }
+    if (estado.bolsaMinima) {
+      chips.push({ tipo: 'bolsaMinima', rotulo: 'Bolsa a partir de ' + u.formatarMoeda(estado.bolsaMinima) });
+    }
+    if (estado.cargaMaxima) {
+      chips.push({ tipo: 'cargaMaxima', rotulo: 'Até ' + estado.cargaMaxima + 'h semanais' });
+    }
     return chips;
   }
 
@@ -123,6 +138,7 @@
       estado[tipo] = estado[tipo].filter(function (x) { return x !== valor; });
     } else {
       estado[tipo] = padrao[tipo];
+      if (tipo === 'remuneracao') { estado.bolsaMinima = padrao.bolsaMinima; }
     }
   }
 
@@ -190,6 +206,11 @@
     if (abrir) { u.$('#fechar-filtros').focus(); } else { u.$('#abrir-filtros').focus(); }
   }
 
+  function lerFiltrosNumericos() {
+    estado.bolsaMinima = d.numeroDeFiltro(u.$('#bolsa-minima').value, d.LIMITES.bolsaFiltroMax);
+    estado.cargaMaxima = d.numeroDeFiltro(u.$('#carga-maxima').value, d.LIMITES.cargaMax);
+  }
+
   /* ---------- Eventos ---------- */
   function ligarEventos() {
     u.$('#form-busca').addEventListener('submit', function (evento) {
@@ -205,11 +226,24 @@
       }
     });
 
+    /* Os campos numéricos filtram enquanto o estudante digita. */
+    u.$('#painel-filtros').addEventListener('input', function (evento) {
+      if (evento.target.id === 'bolsa-minima' || evento.target.id === 'carga-maxima') {
+        lerFiltrosNumericos();
+        renderizar();
+      }
+    });
+
     /* Filtros são aplicados assim que mudam. */
     u.$('#painel-filtros').addEventListener('change', function (evento) {
       var el = evento.target;
       if (el.name === 'situacao' || el.name === 'remuneracao') {
         estado[el.name] = el.value;
+        if (el.name === 'remuneracao' && el.value !== 'bolsa') { estado.bolsaMinima = 0; }
+        sincronizarControles();
+      } else if (el.id === 'bolsa-minima' || el.id === 'carga-maxima') {
+        lerFiltrosNumericos();
+        sincronizarControles();
       } else if (el.name === 'area' || el.name === 'turno' || el.name === 'modalidade') {
         var chave = { area: 'areas', turno: 'turnos', modalidade: 'modalidades' }[el.name];
         estado[chave] = u.$$('input[name="' + el.name + '"]:checked').map(function (x) { return x.value; });

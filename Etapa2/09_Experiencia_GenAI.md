@@ -53,19 +53,19 @@ e uma sugestão concreta de correção. Não invente requisitos que não estejam
 | 7 | Teste de sucesso F2 | Usa "filtro para apenas bolsas **PRAE**", mas não existe filtro por programa/pró-reitoria nos requisitos. | Teste não rastreável | Média | Trocar por um filtro especificado, ex.: "área Educação". | **Aceitar** |
 | 8 | Testes F1 | Não há teste para campo obrigatório vazio (segundo CA da US1). | Omissão | Média | Novo caso de teste (9.6). | **Aceitar** |
 | 9 | US2 CA3 × RF-B3 | US2 diz que o filtro é aplicado "ao clicar em buscar"; RF-B3 fala em retorno "imediato" ao limpar. Não está claro se filtros aplicam na hora. | Ambiguidade | Baixa | Texto aplica ao enviar; filtros aplicam ao marcar. | **Alterar**: o grupo deve escolher e reescrever o CA |
-| 10 | RF-B2 | "Filtro de remuneração" sem definição (faixa de valor? sim/não?). | Ambiguidade | Baixa | Opções "Qualquer / Com bolsa / Voluntária". | **Aceitar** |
+| 10 | RF-B2 | "Filtro de remuneração" sem definição (faixa de valor? sim/não?). | Ambiguidade | Baixa | Opções "Qualquer / Com bolsa / Voluntária". | **Aceitar**, com valor mínimo da bolsa acrescentado pelo grupo |
 | 11 | RNF desempenho | "< 2 s" sem condição: quantos registros? qual conexão? | Ambiguidade | Baixa | "p95 < 2 s com 5.000 oportunidades em conexão 4G". | Investigar (número é hipótese) |
 | 12 | RNF usabilidade | Frase com erro de redação ("devem ser diferentes visualmente separados"). | Redação | Baixa | "Filtros de situação devem ficar visualmente separados da ordenação." | **Aceitar** |
 | 13 | Diagrama de casos de uso F1 | "Informar dados" e "Corrigir dados" como casos de uso com «include»/«extend» são decomposição funcional; "Corrigir dados" é fluxo alternativo, não objetivo do ator. "Verificar período" e "Verificar campos" são passos internos. | Erro de modelagem | Média | Deixar "Publicar oportunidade" (e "Editar/Encerrar/Reativar") e mover validações para a especificação textual. | **Investigar** com a professora: a turma pode ter aprendido a usar include assim |
 | 14 | UC F1 | Pré-condição "possuir uma conta" deveria ser "estar autenticado com perfil de professor/pesquisador". | Imprecisão | Baixa | Reescrever pré-condição. | **Aceitar** |
-| 15 | Problema × requisitos | O problema é **falta de horas de extensão**, mas nenhum requisito usa a carga horária para ajudar o aluno (filtro ou ordenação). | Omissão | Média | Exibir carga horária no card e ordenar por "maior carga horária" (feito no protótipo). | **Aceitar**; filtro por horas fica como evolução |
+| 15 | Problema × requisitos | O problema é **falta de horas de extensão**, mas nenhum requisito usa a carga horária para ajudar o aluno (filtro ou ordenação). | Omissão | Média | Exibir carga horária no card e ordenar por "maior carga horária" (feito no protótipo). | **Aceitar**; o grupo depois incluiu o filtro de limite de horas semanais |
 | 16 | Terminologia | "bolsa", "vaga", "oportunidade" e "atividade" usados como sinônimos. | Ambiguidade | Baixa | Glossário: *oportunidade* = anúncio; *vaga* = posição; *bolsa* = remuneração. | **Aceitar** |
 | 17 | Benchmarking → requisitos | Boa prática: RF-P4 nasce do defeito do Mural de Bolsas e o RNF de usabilidade nasce do defeito da PROEX UFMG. | Boa prática | — | Manter e destacar na apresentação. | **Manter** |
 
 ### Avaliação crítica do próprio E1
 - **Acertos da IA:** as duas contradições de gravidade alta (1 e 2) passaram despercebidas na etapa 1 e são verificáveis no texto.
 - **Pontos que exigem julgamento humano:** os achados 11 e 13 dependem do que a disciplina espera; a IA não sabe como a professora ensinou «include»/«extend».
-- **Risco de alucinação a checar:** a lista das 8 áreas temáticas usada no protótipo (Comunicação, Cultura, Direitos Humanos e Justiça, Educação, Meio Ambiente, Saúde, Tecnologia e Produção, Trabalho) veio do conhecimento da IA sobre a Política Nacional de Extensão. **Conferir no site da Pró-Reitoria de Extensão da UFRGS antes de citar.**
+- **Risco de alucinação a checar:** a lista das 8 áreas temáticas usada no protótipo (Comunicação, Cultura, Direitos Humanos e Justiça, Educação, Meio Ambiente, Saúde, Tecnologia e Produção, Trabalho) veio do conhecimento da IA sobre a Política Nacional de Extensão. **Atualização:** após o retorno da professora, o grupo substituiu essa lista por 10 áreas próprias (Informática; Humanas e sociais; Artes; Biológicas, naturais e agrárias; Economia, gestão e negócios; Engenharia e arquitetura; Matemática e física; Comunicação e informação; Educação; Saúde).
 
 ---
 

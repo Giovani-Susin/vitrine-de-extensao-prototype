@@ -681,6 +681,8 @@ textarea[aria-invalid="true"] {
 .area-5 { --cor-area: #c4473c; }
 .area-6 { --cor-area: #1f7f8c; }
 .area-7 { --cor-area: #8a6d34; }
+.area-8 { --cor-area: #5f6f86; }
+.area-9 { --cor-area: #e0662f; }
 
 .selo {
   display: inline-flex;

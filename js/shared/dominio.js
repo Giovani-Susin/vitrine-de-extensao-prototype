@@ -11,14 +11,16 @@ App.dominio = (function () {
 
   /* Áreas temáticas da extensão universitária. */
   var AREAS = [
-    'Comunicação',
-    'Cultura',
-    'Direitos Humanos e Justiça',
+    'Informática',
+    'Humanas e sociais',
+    'Artes',
+    'Biológicas, naturais e agrárias',
+    'Economia, gestão e negócios',
+    'Engenharia e arquitetura',
+    'Matemática e física',
+    'Comunicação e informação',
     'Educação',
-    'Meio Ambiente',
-    'Saúde',
-    'Tecnologia e Produção',
-    'Trabalho'
+    'Saúde'
   ];
   /* Como no mural de bolsas, a vaga pode combinar turnos (ex.: manhã/tarde). */
   var TURNOS = ['Manhã', 'Tarde', 'Noite'];
@@ -46,7 +48,7 @@ App.dominio = (function () {
   ];
 
   /* cargaHoraria = horas semanais, como no mural de bolsas (bolsas de extensão costumam ser de 20 h). */
-  var LIMITES = { titulo: 120, descricaoMin: 30, descricaoMax: 2000, requisitosMax: 1000, cargaMax: 40, vagasMax: 100, notaMax: 600 };
+  var LIMITES = { titulo: 120, descricaoMin: 30, descricaoMax: 2000, requisitosMax: 1000, cargaMax: 40, vagasMax: 100, notaMax: 600, bolsaFiltroMax: 100000 };
 
   /* ---------- Acompanhamento da candidatura ---------- */
   var CANDIDATURA = {
@@ -253,8 +255,16 @@ App.dominio = (function () {
       turnos: [],
       modalidades: [],
       remuneracao: 'todas',
+      bolsaMinima: 0,
+      cargaMaxima: 0,
       ordem: 'prazo'
     };
+  }
+
+  /* Valor numérico de um filtro: 0 significa "sem limite". */
+  function numeroDeFiltro(valor, maximo) {
+    var n = Math.floor(Number(valor));
+    return n >= 1 ? Math.min(n, maximo) : 0;
   }
 
   function correspondeSituacao(status, situacao) {
@@ -277,7 +287,9 @@ App.dominio = (function () {
     if (filtro.turnos.length && !(op.turnos || []).some(function (t) { return filtro.turnos.indexOf(t) !== -1; })) { return false; }
     if (filtro.modalidades.length && filtro.modalidades.indexOf(op.modalidade) === -1) { return false; }
     if (filtro.remuneracao === 'bolsa' && !(op.remuneracao > 0)) { return false; }
+    if (filtro.remuneracao === 'bolsa' && filtro.bolsaMinima && op.remuneracao < filtro.bolsaMinima) { return false; }
     if (filtro.remuneracao === 'voluntaria' && op.remuneracao > 0) { return false; }
+    if (filtro.cargaMaxima && op.cargaHoraria > filtro.cargaMaxima) { return false; }
     return true;
   }
 
@@ -324,6 +336,7 @@ App.dominio = (function () {
     textoRemuneracao: textoRemuneracao,
     validar: validar,
     filtroPadrao: filtroPadrao,
+    numeroDeFiltro: numeroDeFiltro,
     corresponde: corresponde,
     ordenar: ordenar
   };

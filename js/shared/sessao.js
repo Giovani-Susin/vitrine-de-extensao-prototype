@@ -10,7 +10,7 @@ App.sessao = (function () {
 
   var u = App.util;
   var CHAVE = 'vitrine.usuario';
-  var PAGINAS_RETORNO = /^(index|oportunidade|publicar|painel|candidaturas|candidatos)\.html(\?[\w=&%.-]*)?$/;
+  var PAGINAS_RETORNO = /^(index|oportunidade|publicar|painel|candidaturas|candidatos)\.html(\?[\w=&%.+-]*)?$/;
 
   function usuarioAtual() {
     var id = u.lerLocal(CHAVE);

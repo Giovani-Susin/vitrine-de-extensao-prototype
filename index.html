@@ -61,6 +61,17 @@
         <fieldset class="grupo-filtro">
           <legend>Remuneração</legend>
           <div id="filtro-remuneracao" class="opcoes"></div>
+          <div id="campo-bolsa-minima" class="campo-filtro" hidden>
+            <label for="bolsa-minima">Valor mínimo da bolsa (R$)</label>
+            <input type="number" id="bolsa-minima" min="1" step="50" inputmode="numeric" placeholder="Ex.: 500">
+          </div>
+        </fieldset>
+        <fieldset class="grupo-filtro">
+          <legend>Carga horária</legend>
+          <div class="campo-filtro">
+            <label for="carga-maxima">Até quantas horas por semana?</label>
+            <input type="number" id="carga-maxima" min="1" max="40" step="1" inputmode="numeric" placeholder="Ex.: 10">
+          </div>
         </fieldset>
 
         <div class="filtros-rodape so-mobile">

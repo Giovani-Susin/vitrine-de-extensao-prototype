@@ -12,7 +12,7 @@ App.repositorio = (function () {
   var u = App.util;
   var d = App.dominio;
   var C = d.CANDIDATURA;
-  var CHAVE = 'vitrine.dados.v2';
+  var CHAVE = 'vitrine.dados.v4';
 
   /*
    * Pessoas fictícias. As unidades são da UFRGS, para os exemplos lembrarem o mural de bolsas.
@@ -35,7 +35,8 @@ App.repositorio = (function () {
     { id: 'p6', nome: 'Prof. André Teixeira', perfil: 'professor', unidade: 'Faculdade de Direito' },
     { id: 'p7', nome: 'Profa. Beatriz Nunes', perfil: 'professor', unidade: 'Escola de Administração' },
     { id: 'p8', nome: 'Prof. Carlos Freitas', perfil: 'professor', unidade: 'Faculdade de Biblioteconomia e Comunicação' },
-    { id: 'p9', nome: 'Profa. Lúcia Martins', perfil: 'professor', unidade: 'Faculdade de Agronomia' }
+    { id: 'p9', nome: 'Profa. Lúcia Martins', perfil: 'professor', unidade: 'Faculdade de Agronomia' },
+    { id: 'p10', nome: 'Profa. Sílvia Rangel', perfil: 'professor', unidade: 'Faculdade de Arquitetura' }
   ];
 
   /* Dados de exemplo com datas relativas a "hoje", para o protótipo nunca envelhecer. */
@@ -55,7 +56,7 @@ App.repositorio = (function () {
         titulo: 'Comunicação digital e divulgação científica | Projeto Recifes do Sul — vaga voluntária',
         descricao: 'O Projeto Recifes do Sul, dedicado à pesquisa e à conservação dos ambientes marinhos do litoral gaúcho, busca estudante voluntário(a) para integrar a equipe de comunicação. Com mais de 10 mil seguidores nas redes sociais, oferecemos a oportunidade de produzir conteúdos de divulgação científica para um público amplo e engajado: roteiros de vídeos curtos, carrosséis, textos para o site e apoio na cobertura de saídas de campo.',
         requisitos: 'Estudantes de qualquer curso. Desejável experiência com Canva ou edição de vídeo e boa escrita. Na mensagem da candidatura, envie o link de um portfólio ou perfil com conteúdos que você produziu.',
-        area: 'Comunicação', turnos: ['Manhã', 'Tarde', 'Noite'], modalidade: 'Híbrida',
+        area: 'Comunicação e informação', turnos: ['Manhã', 'Tarde', 'Noite'], modalidade: 'Híbrida',
         cargaHoraria: 15, vagas: 2, remuneracao: 0,
         inicioInscricoes: dia(-8), fimInscricoes: dia(12), responsavelId: 'p4', criadaEm: dia(-8)
       }),
@@ -63,7 +64,7 @@ App.repositorio = (function () {
         titulo: 'Bolsa de extensão | Cursinho Popular — monitoria de matemática',
         descricao: 'Monitoria de matemática no cursinho popular pré-vestibular ligado à Faculdade de Educação. O(a) bolsista conduz plantões de dúvidas, corrige listas de exercícios, prepara aulas de revisão antes do ENEM e participa das reuniões pedagógicas quinzenais da equipe.',
         requisitos: 'Estar regularmente matriculado(a) em curso de graduação da UFRGS, sem vínculo empregatício. Domínio de matemática do ensino médio. Disponibilidade nas noites de segunda a quinta.',
-        area: 'Educação', turnos: ['Noite'], modalidade: 'Presencial',
+        area: 'Matemática e física', turnos: ['Noite'], modalidade: 'Presencial',
         cargaHoraria: 20, vagas: 3, remuneracao: 700,
         inicioInscricoes: dia(-3), fimInscricoes: dia(15), responsavelId: 'p2', criadaEm: dia(-3)
       }),
@@ -71,7 +72,7 @@ App.repositorio = (function () {
         titulo: 'Bolsa de extensão | Museu da UFRGS — mediação de visitas escolares',
         descricao: 'Mediação de visitas de escolas públicas às exposições do Museu da UFRGS. O(a) bolsista recebe os grupos, conduz atividades educativas, ajuda a montar materiais de apoio e registra as visitas no relatório mensal do programa educativo.',
         requisitos: 'Estudantes de licenciaturas, História, Museologia ou áreas afins. Facilidade para falar em público. Disponibilidade de 4 horas por dia, nas manhãs ou tardes.',
-        area: 'Cultura', turnos: ['Manhã', 'Tarde'], modalidade: 'Presencial',
+        area: 'Artes', turnos: ['Manhã', 'Tarde'], modalidade: 'Presencial',
         cargaHoraria: 20, vagas: 2, remuneracao: 700,
         inicioInscricoes: dia(-10), fimInscricoes: dia(4), responsavelId: 'p5', criadaEm: dia(-10)
       }),
@@ -79,7 +80,7 @@ App.repositorio = (function () {
         titulo: 'Vaga voluntária | Assessoria jurídica popular — atendimento comunitário',
         descricao: 'Atendimento e orientação jurídica gratuita a comunidades em situação de vulnerabilidade, em plantões semanais na sede do projeto, sob supervisão de professores e advogados voluntários.',
         requisitos: 'Estudantes de Direito a partir do 5º semestre.',
-        area: 'Direitos Humanos e Justiça', turnos: ['Noite'], modalidade: 'Presencial',
+        area: 'Humanas e sociais', turnos: ['Noite'], modalidade: 'Presencial',
         cargaHoraria: 8, vagas: 4, remuneracao: 0,
         inicioInscricoes: dia(-40), fimInscricoes: dia(-12), responsavelId: 'p6', criadaEm: dia(-40)
       }),
@@ -87,7 +88,7 @@ App.repositorio = (function () {
         titulo: 'Vaga voluntária | Inclusão digital para pessoas idosas',
         descricao: 'Encontros semanais no Campus do Vale para ensinar pessoas idosas a usar o celular, aplicativos de banco, mensagens e serviços públicos digitais com segurança, com foco na prevenção de golpes.',
         requisitos: 'Paciência e boa comunicação. Não é necessário conhecimento técnico avançado.',
-        area: 'Tecnologia e Produção', turnos: ['Manhã'], modalidade: 'Presencial',
+        area: 'Informática', turnos: ['Manhã'], modalidade: 'Presencial',
         cargaHoraria: 6, vagas: 8, remuneracao: 0,
         inicioInscricoes: dia(-12), fimInscricoes: dia(2), responsavelId: 'p1', criadaEm: dia(-12)
       }),
@@ -95,7 +96,7 @@ App.repositorio = (function () {
         titulo: 'Bolsa de extensão | Oficinas de programação em escolas públicas',
         descricao: 'Planejar e conduzir oficinas semanais de lógica de programação com Scratch e Python para turmas do ensino fundamental de escolas públicas de Porto Alegre. A equipe prepara o material, acompanha os alunos e registra a evolução das turmas.',
         requisitos: 'Ter cursado Algoritmos e Programação. Disponibilidade nas tardes de terça e quinta. Não possuir outra bolsa.',
-        area: 'Tecnologia e Produção', turnos: ['Tarde'], modalidade: 'Presencial',
+        area: 'Informática', turnos: ['Tarde'], modalidade: 'Presencial',
         cargaHoraria: 20, vagas: 2, remuneracao: 700,
         inicioInscricoes: dia(-9), fimInscricoes: dia(8), responsavelId: 'p1', criadaEm: dia(-9)
       }),
@@ -111,7 +112,7 @@ App.repositorio = (function () {
         titulo: 'Vaga voluntária | Horta comunitária e compostagem no Campus do Vale',
         descricao: 'Manutenção da horta comunitária do campus e oficinas de compostagem abertas à comunidade, com distribuição dos alimentos para restaurantes populares parceiros.',
         requisitos: 'Preferência para estudantes de Agronomia, Biologia ou Engenharia Ambiental. Disponibilidade nas manhãs de sábado.',
-        area: 'Meio Ambiente', turnos: ['Manhã'], modalidade: 'Presencial',
+        area: 'Biológicas, naturais e agrárias', turnos: ['Manhã'], modalidade: 'Presencial',
         cargaHoraria: 4, vagas: 6, remuneracao: 0,
         inicioInscricoes: dia(-30), fimInscricoes: dia(-6), responsavelId: 'p9', criadaEm: dia(-30)
       }),
@@ -119,7 +120,7 @@ App.repositorio = (function () {
         titulo: 'Bolsa de extensão | Incubadora de cooperativas de reciclagem',
         descricao: 'Apoio à gestão de cooperativas de catadores incubadas pela universidade: organização de planilhas de produção, cálculo de rateio e oficinas de formação em economia solidária.',
         requisitos: 'Noções de planilhas eletrônicas. Cursos de Administração, Economia ou Engenharias são bem-vindos.',
-        area: 'Trabalho', turnos: ['Tarde'], modalidade: 'Presencial',
+        area: 'Economia, gestão e negócios', turnos: ['Tarde'], modalidade: 'Presencial',
         cargaHoraria: 20, vagas: 1, remuneracao: 700,
         inicioInscricoes: dia(-4), fimInscricoes: dia(20), responsavelId: 'p7', criadaEm: dia(-4)
       }),
@@ -135,7 +136,7 @@ App.repositorio = (function () {
         titulo: 'Bolsa de extensão | Laboratório de acessibilidade web para ONGs',
         descricao: 'Avaliação e correção da acessibilidade de sites de ONGs parceiras, seguindo as diretrizes WCAG, com testes usando leitores de tela e relatórios entregues às instituições.',
         requisitos: 'Conhecimento básico de HTML e CSS. Não possuir outra bolsa.',
-        area: 'Tecnologia e Produção', turnos: ['Manhã', 'Tarde'], modalidade: 'Remota',
+        area: 'Informática', turnos: ['Manhã', 'Tarde'], modalidade: 'Remota',
         cargaHoraria: 12, vagas: 1, remuneracao: 420,
         inicioInscricoes: dia(-14), fimInscricoes: dia(0), responsavelId: 'p1', criadaEm: dia(-14)
       }),
@@ -143,9 +144,17 @@ App.repositorio = (function () {
         titulo: 'Bolsa de extensão | Cineclube nos bairros — produção cultural',
         descricao: 'Organização de sessões de cinema gratuitas em centros comunitários, com curadoria de filmes nacionais, divulgação nas comunidades e mediação de debates após as exibições.',
         requisitos: 'Interesse por cinema e produção cultural. Disponibilidade em algumas noites de fim de semana.',
-        area: 'Cultura', turnos: ['Tarde', 'Noite'], modalidade: 'Presencial',
+        area: 'Artes', turnos: ['Tarde', 'Noite'], modalidade: 'Presencial',
         cargaHoraria: 20, vagas: 2, remuneracao: 700,
         inicioInscricoes: dia(5), fimInscricoes: dia(25), responsavelId: 'p8', criadaEm: dia(-1)
+      }),
+      op(13, {
+        titulo: 'Vaga voluntária | Escritório modelo — reformas em moradias populares',
+        descricao: 'Levantamento e projeto de pequenas reformas em moradias de famílias de baixa renda, com visitas às comunidades e acompanhamento de professores de Arquitetura e Engenharia Civil.',
+        requisitos: 'Estudantes de Arquitetura ou Engenharia Civil a partir do 3º semestre.',
+        area: 'Engenharia e arquitetura', turnos: ['Tarde'], modalidade: 'Híbrida',
+        cargaHoraria: 5, vagas: 4, remuneracao: 0,
+        inicioInscricoes: dia(-2), fimInscricoes: dia(16), responsavelId: 'p10', criadaEm: dia(-2)
       })
     ];
 
@@ -205,7 +214,7 @@ App.repositorio = (function () {
       cand(7, 'a3', -1, 'Já atuei em campanhas de vacinação como voluntária.'),
       cand(10, 'a5', -4, 'Adoro literatura infantil.', [[C.DESISTENCIA, -2, 'Consegui uma bolsa em outro projeto no mesmo horário.']])
     ];
-    return { proximoId: 13, proximaCandidaturaId: proximo, oportunidades: oportunidades, candidaturas: candidaturas };
+    return { proximoId: 14, proximaCandidaturaId: proximo, oportunidades: oportunidades, candidaturas: candidaturas };
   }
 
   function carregar() {

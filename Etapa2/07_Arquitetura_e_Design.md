@@ -114,6 +114,8 @@ classDiagram
     -turnos: List~Turno~
     -modalidades: List~Modalidade~ ★
     -remuneracao: FiltroRemuneracao ★
+    -bolsaMinima: decimal ★
+    -cargaMaxima: int ★
     -ordem: Ordenacao ★
     +corresponde(op, hoje): boolean
   }
@@ -233,7 +235,7 @@ Regras derivadas:
 
 | Método e rota | Uso | Autenticação | Respostas principais |
 | --- | --- | --- | --- |
-| `GET /api/oportunidades?q=&situacao=&area=&turno=&modalidade=&remuneracao=&ordem=&pagina=` | Buscar e filtrar (F2) | Pública | 200 com `{itens, total, pagina}` |
+| `GET /api/oportunidades?q=&situacao=&area=&turno=&modalidade=&remuneracao=&bolsaMin=&cargaMax=&ordem=&pagina=` | Buscar e filtrar (F2) | Pública | 200 com `{itens, total, pagina}` |
 | `GET /api/oportunidades/{id}` | Detalhes | Pública | 200; 404 se não existe ou não publicada |
 | `POST /api/oportunidades` | Publicar (F1) | Professor/pesquisador | 201 com `Location`; 422 com `{erros: {campo: mensagem}}` |
 | `PUT /api/oportunidades/{id}` | Editar | Autor | 200; 403 se não é autor; 422 |
@@ -367,6 +369,7 @@ Decisões de dados:
 | D11 | Acompanhamento da candidatura **dentro da plataforma** (situação + histórico + mensagens) | Responsável responde por e-mail institucional | Decisão do grupo: o estudante não deve depender do e-mail para saber se avançou na seleção. Tudo fica registrado e visível nos dois lados; o e-mail vira só um aviso opcional. |
 | D12 | Carga horária **semanal** e turnos combinados, no formato do Mural de Bolsas | Carga total e um único turno | É como as vagas da UFRGS já são anunciadas ("20h, manhã/tarde, R$ 700,00"); evita conversão mental para o estudante. |
 | D10 | Protótipo usa `localStorage` atrás de um repositório com a mesma interface da API | Protótipo só com telas estáticas | Permite demonstrar regras reais (validação, encerramento automático, candidatura) sem servidor; trocar por `fetch` não muda as telas. |
+| D13 | Dez áreas temáticas definidas pelo grupo, valor mínimo da bolsa e limite de horas semanais nos filtros | Áreas da Política Nacional de Extensão; filtro só "com bolsa / voluntária" | Ajuste após o retorno da professora: as áreas ficam próximas dos cursos, e o estudante filtra pela bolsa de que precisa e pelo tempo de que dispõe. |
 
 Tecnologias sugeridas para a versão real (não implementadas nesta etapa): front-end em HTML/CSS/JS (ou React, se crescer), back-end em Java/Spring Boot ou Node/Express, PostgreSQL, deploy em contêiner na infraestrutura da universidade.
 
@@ -409,7 +412,7 @@ flowchart LR
 
 | Tela | Elementos principais | Requisitos e critérios atendidos |
 | --- | --- | --- |
-| **Busca** | Campo de busca; painel de filtros (situação, área, turno, modalidade, remuneração); ordenação separada; chips com "×" e "Limpar todos"; cards; estado vazio com botão | RF-B1 a RF-B4; US2 (três critérios); RNFs de usabilidade e confiabilidade |
+| **Busca** | Campo de busca; painel de filtros (situação, área, turno, modalidade, remuneração com valor mínimo da bolsa, limite de horas semanais); ordenação separada; chips com "×" e "Limpar todos"; cards; estado vazio com botão | RF-B1 a RF-B4; US2 (três critérios); RNFs de usabilidade e confiabilidade |
 | **Detalhes** | Etiquetas de área e situação; descrição; requisitos; resumo lateral com prazo destacado; aviso quando encerrada; botão de candidatura conforme perfil e situação | RF-B5; fluxo alternativo "inscrições encerradas"; teste-limite do prazo |
 | **Publicar/editar** | Formulário em 3 blocos; contador de caracteres; remuneração em cartões; pré-visualização do card; resumo de erros clicável; confirmação ao cancelar | RF-P1, RF-P2; US1 (três critérios); fluxos alternativos do caso de uso |
 | **Minhas oportunidades** | Indicadores (inclui "aguardando sua resposta"); tabela com situação, prazo, candidaturas, "sem resposta" e "X de M vagas preenchidas"; diálogo de reativação | RF-P3, RF-P4 |
