@@ -1,0 +1,29 @@
+sequenceDiagram
+  actor P as Professor ou pesquisador
+  participant T as TelaPublicacao
+  participant A as API / ControladorPublicacao
+  participant D as Oportunidade (domínio)
+  participant R as RepositorioOportunidade
+  P->>T: preencher formulário e clicar Publicar
+  T->>T: validar no cliente (feedback imediato)
+  alt há erros no cliente
+    T-->>P: resumo de erros + mensagem em cada campo
+  else dados ok
+    T->>A: POST /api/oportunidades
+    A->>A: verificar sessão e perfil
+    alt sessão ausente ou perfil sem permissão
+      A-->>T: 401 ou 403
+      T-->>P: informa a restrição de acesso
+    else perfil autorizado
+      A->>D: validar dados da oportunidade
+      alt dados inválidos
+        A-->>T: 422 com erros por campo
+        T-->>P: exibe erros no formulário
+      else dados válidos
+        A->>R: salvar oportunidade
+        R-->>A: identificador
+        A-->>T: 201 Created com Location
+        T-->>P: abre os detalhes da oportunidade publicada
+      end
+    end
+  end

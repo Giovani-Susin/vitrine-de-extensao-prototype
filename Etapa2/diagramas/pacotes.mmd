@@ -1,0 +1,17 @@
+flowchart LR
+  subgraph apresentacao[apresentacao]
+    telas["TelaBusca, TelaDetalhe<br/>TelaPublicacao, TelaPainel<br/>TelaCandidaturas, TelaCandidatos"]
+  end
+  subgraph controle[controle]
+    controladores["ControladorBusca<br/>ControladorPublicacao<br/>ControladorCandidatura<br/>Autenticação e autorização"]
+  end
+  subgraph dominio[dominio]
+    entidades["Oportunidade, FiltroOportunidade<br/>Responsavel, Estudante<br/>Candidatura, RegistroSituacao"]
+  end
+  subgraph persistencia[persistencia]
+    repositorios["RepositorioOportunidade<br/>RepositorioCandidatura"]
+  end
+  apresentacao -.-> controle
+  controle -.-> dominio
+  controle -.-> persistencia
+  persistencia -.-> dominio

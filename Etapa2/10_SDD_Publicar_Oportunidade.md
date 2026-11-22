@@ -46,7 +46,8 @@
 | CA-07 | o professor preencheu algo | clica em "Cancelar" e confirma | nada é publicado e ele volta ao painel |
 | CA-08 | uma oportunidade cujo término foi ontem | qualquer pessoa abre a busca hoje | ela não aparece em "Inscrições abertas", aparece em "Encerradas" e o botão de candidatura fica desabilitado |
 | CA-09 | uma oportunidade aberta | o autor clica em "Encerrar" e confirma | a situação vira "Encerrada" no mesmo dia |
-| CA-10 | uma oportunidade encerrada | o autor reativa com novo término ≥ hoje | a situação volta a "Inscrições abertas" |
+| CA-10 | uma oportunidade encerrada cujo início já chegou | o autor reativa com novo término ≥ hoje | a situação volta a "Inscrições abertas" |
+| CA-10b | uma oportunidade encerrada antes do início | o autor reativa com novo término igual ou posterior ao início previsto, que ainda está no futuro | a situação passa a "Em breve" |
 | CA-11 | uma oportunidade encerrada | o autor tenta reativar com término no passado | a reativação é recusada com mensagem |
 | CA-12 | uma oportunidade de outro professor | um professor tenta editá-la | o sistema recusa ("Apenas o responsável pode editar…") |
 | CA-13 | um estudante autenticado | tenta abrir a tela de publicação | é redirecionado com aviso de área exclusiva |
@@ -62,7 +63,7 @@
 | FR-005 | Bloquear término no passado na criação; na edição, só se a data de término foi alterada. | Clarify C3 |
 | FR-006 | A situação (Em breve / Aberta / Encerrada) é calculada pela data atual e o término é inclusivo. | RF-P4, Clarify C5 |
 | FR-007 | O autor pode encerrar antecipadamente uma oportunidade aberta ou em breve. | RF-P3 |
-| FR-008 | O autor pode reativar uma encerrada informando novo término ≥ hoje. | RF-P3, Clarify C6 |
+| FR-008 | O autor pode reativar uma encerrada informando novo término ≥ hoje. Se o término vier antes do início anterior, o início passa para hoje. O sistema recalcula a situação conforme 7.4. | RF-P3, Clarify C6 |
 | FR-009 | Somente o autor edita, encerra ou reativa a própria oportunidade. | RF-P3 |
 | FR-010 | Toda validação feita na tela é repetida na camada de persistência/servidor. | Constituição 3 |
 | FR-011 | Publicação bem-sucedida leva à página da oportunidade e ela aparece na busca imediatamente. | US1 CA1 |
@@ -105,7 +106,7 @@ Esta fase foi a que mais gerou valor. Lendo a etapa 1 com olhar de "especificaç
 ## 10.3 Plan — como construir
 
 - **Arquitetura:** a do item 7 (camadas `apresentacao → controle → dominio ← persistencia`; API REST; PostgreSQL).
-- **Para esta etapa (protótipo):** front-end estático em HTML/CSS/JS sem framework, seguindo as regras do grupo (uma página por HTML, sem CSS/JS inline, um CSS e um JS por página, CSS global e JS compartilhado). A camada de persistência é simulada com `localStorage` atrás de um repositório que tem a mesma interface da API (decisão D10).
+- **Para esta etapa (protótipo):** front-end estático em HTML/CSS/JS sem framework, seguindo as regras do grupo (uma página por HTML, sem CSS/JS inline, um CSS e um JS por página, CSS global e JS compartilhado). A camada de persistência é simulada com `localStorage` e um repositório que executa as operações previstas na API (decisão D10). A integração HTTP exige adaptar o formato dos retornos.
 - **Mapeamento de módulos:**
 
 | Camada | Arquivo do protótipo | Na versão real |
@@ -113,7 +114,7 @@ Esta fase foi a que mais gerou valor. Lendo a etapa 1 com olhar de "especificaç
 | Domínio | `js/shared/dominio.js` (`validar`, `statusDe`, `textoPrazo`) | Classe `Oportunidade` no servidor |
 | Persistência | `js/shared/repositorio.js` (`salvar`, `encerrar`, `reativar`) | `RepositorioOportunidade` + endpoints do item 7.5 |
 | Sessão | `js/shared/sessao.js` (`exigirPerfil`) | Middleware de autenticação via SSO |
-| Tela de publicação | `publicar.html`, `css/publicar.css`, `js/publicar.js` | Mesmo front-end, trocando o repositório por `fetch` |
+| Tela de publicação | `publicar.html`, `css/publicar.css`, `js/publicar.js` | Front-end com um adaptador para chamadas HTTP |
 | Painel | `painel.html`, `css/painel.css`, `js/painel.js` | Idem |
 
 - **Contrato de validação:** `validar(dados, {fimOriginal}) → {campo: mensagem}`. Objeto vazio = válido. As mensagens são as mesmas no cliente e no "servidor".
@@ -186,7 +187,7 @@ A implementação foi feita com apoio de IA (Claude) a partir dos artefatos acim
 | FR-005 | CA-05 | T03 | `dominio.validar(…, {fimOriginal})` | ✅ |
 | FR-006 | CA-04, CA-08 | T03 | `dominio.statusDe`, `textoPrazo` | ✅ |
 | FR-007 | CA-09 | T04, T12 | `repositorio.encerrar` | ✅ |
-| FR-008 | CA-10, CA-11 | T04, T12 | `repositorio.reativar` | ✅ |
+| FR-008 | CA-10, CA-10b, CA-11 | T04, T12 | `repositorio.reativar` | CA-10 e CA-11 registrados no roteiro. CA-10b verificado no repositório local. |
 | FR-009 | CA-12 | T04, T10 | `repositorio.salvar` / `alterarDoResponsavel` | ✅ |
 | FR-010 | CA-12 | T04 | `repositorio.salvar` chama `validar` de novo | ✅ |
 | FR-011 | CA-01 | T09 | `publicar.js` → `definirFlash` + redirecionamento | ✅ |
@@ -201,7 +202,7 @@ A implementação foi feita com apoio de IA (Claude) a partir dos artefatos acim
 | Teste-limite de F2 contradiz o caso de uso (C12). | Testes × UC | Reescrever o teste: "a oportunidade continua visível como Encerrada e a candidatura é recusada". |
 | Notificação por e-mail aparece na arquitetura, mas não na spec. | Plano × spec | Revisto com o grupo: o acompanhamento é feito na plataforma (7.4.1); o e-mail fica só como aviso opcional. |
 | No protótipo, a pré-visualização mostra "Voluntária" antes de o professor escolher a remuneração. | Código × spec | Aceito como limitação visual menor; não afeta o que é salvo (validação exige a escolha). |
-| A persistência real (PostgreSQL) e o SSO não foram implementados. | Plano × código | Esperado para um protótipo; o repositório tem a mesma interface dos endpoints para facilitar a troca. |
+| PostgreSQL e SSO pertencem à solução proposta. | Plano × código | O protótipo usa `localStorage` e login simulado. A integração usa o contrato HTTP de 7.5. |
 
 ---
 
