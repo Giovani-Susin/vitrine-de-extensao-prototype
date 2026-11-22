@@ -1,0 +1,50 @@
+erDiagram
+  direction LR
+  USUARIO ||--o{ OPORTUNIDADE : publica
+  USUARIO ||--o{ CANDIDATURA : envia
+  OPORTUNIDADE ||--o{ CANDIDATURA : recebe
+  CANDIDATURA ||--|{ HISTORICO_CANDIDATURA : registra
+  USUARIO {
+    int id PK
+    string nome
+    string email UK
+    string perfil "ESTUDANTE | RESPONSAVEL"
+    string unidade_ou_curso
+  }
+  OPORTUNIDADE {
+    int id PK
+    int responsavel_id FK
+    string titulo "<= 120"
+    text descricao
+    text requisitos
+    string area
+    string turnos "MANHA, TARDE, NOITE (1 ou mais)"
+    string modalidade
+    int carga_horaria_semanal "1..40"
+    int vagas "1..100"
+    numeric remuneracao "0 = voluntaria"
+    date inicio_inscricoes
+    date fim_inscricoes "CHECK fim >= inicio"
+    bool publicada
+    bool encerrada_manualmente
+    date data_encerramento
+    timestamp criada_em
+    tsvector busca "titulo + descricao"
+  }
+  CANDIDATURA {
+    int id PK
+    int oportunidade_id FK
+    int estudante_id FK
+    text mensagem
+    string situacao
+    bool nao_lida
+    timestamp criada_em
+  }
+  HISTORICO_CANDIDATURA {
+    int id PK
+    int candidatura_id FK
+    string situacao
+    string autor "ESTUDANTE | RESPONSAVEL"
+    text nota "<= 600"
+    timestamp registrado_em
+  }

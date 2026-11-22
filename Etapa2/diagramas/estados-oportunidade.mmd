@@ -1,0 +1,10 @@
+stateDiagram-v2
+  direction LR
+  state "Em breve" as EmBreve
+  [*] --> EmBreve: publicar [hoje < início]
+  [*] --> Aberta: publicar [início ≤ hoje ≤ término]
+  EmBreve --> Aberta: chega a data de início
+  Aberta --> Encerrada: hoje > término ou autor encerra
+  EmBreve --> Encerrada: autor encerra antecipadamente
+  Encerrada --> EmBreve: reativar [início efetivo > hoje]
+  Encerrada --> Aberta: reativar [início efetivo ≤ hoje]

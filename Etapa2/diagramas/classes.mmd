@@ -1,0 +1,86 @@
+classDiagram
+  direction LR
+  class Responsavel {
+    -id: int
+    -nome: String
+    -email: String
+    -unidade: String ★
+  }
+  class Estudante {
+    -id: int
+    -nome: String
+    -email: String
+    -curso: String
+  }
+  class Oportunidade {
+    -id: int
+    -titulo: String
+    -descricao: String
+    -requisitos: String ★
+    -area: AreaTematica
+    -turnos: List~Turno~ ★
+    -modalidade: Modalidade ★
+    -cargaHorariaSemanal: int ★
+    -vagas: int ★
+    -remuneracao: decimal
+    -inicioInscricoes: Date
+    -fimInscricoes: Date
+    -publicada: boolean
+    -encerradaManualmente: boolean ★
+    -dataEncerramento: Date ★
+    -criadaEm: DateTime ★
+    +validar(): ListaDeErros
+    +situacao(hoje): Situacao ★
+    +aceitaCandidaturas(hoje): boolean
+    +encerrar(hoje) ★
+    +reativar(novoFim, hoje) ★
+  }
+  class FiltroOportunidade {
+    -termo: String
+    -situacao: FiltroSituacao ★
+    -areas: List~AreaTematica~
+    -turnos: List~Turno~
+    -modalidades: List~Modalidade~ ★
+    -remuneracao: FiltroRemuneracao ★
+    -bolsaMinima: decimal ★
+    -cargaMaxima: int ★
+    -ordem: Ordenacao ★
+    +corresponde(op, hoje): boolean
+  }
+  class Candidatura {
+    -id: int
+    -mensagem: String
+    -criadaEm: DateTime
+    -situacao: SituacaoCandidatura ★
+    -naoLida: boolean ★
+    +atualizar(nova, nota, responsavel) ★
+    +desistir(motivo) ★
+  }
+  class RegistroSituacao {
+    -situacao: SituacaoCandidatura
+    -data: Date
+    -autor: Autor
+    -nota: String
+  }
+  class SituacaoCandidatura {
+    <<enumeration>>
+    ENVIADA
+    EM_ANALISE
+    ENTREVISTA
+    SELECIONADA
+    NAO_SELECIONADA
+    DESISTENCIA
+  }
+  class Situacao {
+    <<enumeration>>
+    EM_BREVE
+    ABERTA
+    ENCERRADA
+  }
+  Responsavel "1" -- "0..*" Oportunidade : publica
+  Estudante "1" -- "0..*" Candidatura : envia
+  Oportunidade "1" -- "0..*" Candidatura : recebe
+  Candidatura "1" *-- "1..*" RegistroSituacao : histórico ★
+  Candidatura ..> SituacaoCandidatura
+  Oportunidade ..> Situacao
+  FiltroOportunidade ..> Oportunidade : avalia

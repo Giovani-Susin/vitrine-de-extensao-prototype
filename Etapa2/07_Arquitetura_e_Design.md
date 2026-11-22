@@ -4,7 +4,7 @@
 **Escopo:** tornar a extensão universitária mais visível e acessível.
 **Funcionalidades cobertas:** (F1) Publicar oportunidade de extensão · (F2) Buscar e filtrar oportunidades · e a funcionalidade de referência da aula, Candidatar-se.
 
-> Os diagramas estão em Mermaid. Eles aparecem renderizados no GitHub, no VS Code (extensão "Markdown Preview Mermaid") ou em https://mermaid.live, de onde podem ser exportados como imagem para o relatório.
+As figuras das seções 7.2 a 7.6 estão em PNG para uso no relatório. Os arquivos editáveis ficam junto das imagens.
 
 ---
 
@@ -14,221 +14,75 @@ A arquitetura parte dos requisitos da etapa 1. Os pontos que mais pesaram nas de
 
 | Direcionador | Origem (etapa 1) | Consequência na arquitetura |
 | --- | --- | --- |
-| Consulta pública, sem login | RF-B1, caso de uso "Buscar e filtrar" | Endpoints de leitura abertos; escrita protegida por autenticação |
-| Somente o autor publica/edita | RF-P1, RF-P3 | Autorização por dono do recurso no servidor, não só na tela |
+| Consulta pública, sem login | RF-B1, caso de uso "Buscar e filtrar" | Busca e detalhes de oportunidades publicadas acessíveis sem login. Operações privadas exigem sessão. |
+| Publicação por professor ou pesquisador autenticado. Gestão pelo autor | RF-P1, RF-P3 | Verificação de perfil na publicação e de autoria na edição, no encerramento e na reativação |
 | Encerramento automático pelo prazo | RF-P4 (defeito do Mural de Bolsas) | Situação calculada a partir das datas, nunca guardada como texto fixo |
 | Filtros que não "quebram" | RNF de confiabilidade (defeito da PROEX UFMG) | Estado da busca serializado na URL; cada consulta é independente e idempotente |
-| Resposta em menos de 2 s | RNF de desempenho | Índices e busca textual no banco; paginação |
+| Resposta em menos de 2 s | RNF de desempenho | Índices, busca textual no banco e paginação |
 | Funcionar no celular | RNF de compatibilidade | Front-end responsivo, mobile-first nos componentes críticos |
 | Escopo de MVP | Enunciado (versão intermediária) | Monólito modular em camadas, sem microsserviços |
 
-Estilo escolhido: **aplicação web em camadas (monólito modular)** com front-end separado consumindo uma **API REST**. As camadas seguem o diagrama de pacotes da etapa 1 (`apresentacao → controle → dominio ← persistencia`).
+A solução proposta usa um **monólito modular em camadas** no servidor e um **front-end web que consome uma API REST**. A apresentação chama o controle, que usa o domínio e os repositórios. Os repositórios também dependem das entidades do domínio.
+
+O protótipo executa as telas e as regras no navegador. Os scripts de cada página coordenam as operações, `js/shared/sessao.js` simula a sessão e `js/shared/repositorio.js` grava os dados no `localStorage`. A API, o PostgreSQL e o SSO fazem parte da arquitetura proposta.
 
 ## 7.2 Componentes e responsabilidades
 
-```mermaid
-flowchart LR
-  subgraph Navegador
-    UI["Front-end web<br/>(HTML/CSS/JS responsivo)"]
-  end
-  subgraph Servidor["Servidor de aplicação (monólito modular)"]
-    API["API REST<br/>(camada de controle)"]
-    AUTH["Módulo de autenticação<br/>e autorização"]
-    PUB["Serviço de Publicação<br/>(ControladorPublicacao)"]
-    BUS["Serviço de Busca<br/>(ControladorBusca)"]
-    CAND["Serviço de Candidatura"]
-    DOM["Domínio<br/>Oportunidade, FiltroOportunidade,<br/>Responsavel, Candidatura"]
-    REPO["Repositórios<br/>(RepositorioOportunidade,<br/>RepositorioCandidatura)"]
-  end
-  DB[("PostgreSQL")]
-  SSO["Login institucional<br/>(SSO da universidade)"]
-  MAIL["Serviço de e-mail<br/>(opcional: só um aviso)"]
+![Resumo da arquitetura proposta e sua correspondência com o protótipo](diagramas/resumo-arquitetura.png)
 
-  UI -- "HTTPS / JSON" --> API
-  API --> AUTH
-  AUTH -. "OIDC / SAML" .-> SSO
-  API --> PUB & BUS & CAND
-  PUB & BUS & CAND --> DOM
-  PUB & BUS & CAND --> REPO
-  REPO --> DB
-  CAND -. "evento: situação alterada (aviso opcional)" .-> MAIL
-```
+[Arquivo editável](diagramas/resumo-arquitetura.drawio)
 
-| Componente | Responsabilidade | Não faz |
-| --- | --- | --- |
-| **Front-end web** (`TelaBusca`, `TelaPublicacao`, painel, `TelaCandidaturas`, `TelaCandidatos`) | Mostrar cards, filtros, formulários, mensagens de erro e estados vazios; validar no cliente para dar feedback rápido | Não é a última barreira de validação nem de permissão |
-| **API REST** | Receber requisições, converter JSON ↔ objetos, chamar serviços, devolver códigos HTTP corretos | Não contém regra de negócio |
-| **Autenticação/autorização** | Validar a sessão vinda do SSO, identificar perfil (estudante, professor/pesquisador) e verificar se o usuário é dono da oportunidade | Não guarda senha (delegado ao SSO) |
-| **Serviço de Publicação** | Criar, editar, encerrar e reativar oportunidades | Não decide a situação "à mão": usa as regras do domínio |
-| **Serviço de Busca** | Montar a consulta a partir do `FiltroOportunidade`, ordenar e paginar | Não devolve oportunidades não publicadas |
-| **Serviço de Candidatura** | Registrar candidatura revalidando o prazo no envio; registrar cada mudança de situação com a mensagem do responsável; listar as candidaturas do estudante e marcar novidades como lidas | Não decide quem é selecionado (decisão do responsável); não depende do e-mail para o estudante saber o resultado |
-| **Domínio** | Regras: validação dos campos, cálculo da situação, filtro e ordenação | Não conhece HTTP nem SQL |
-| **Repositórios** | Persistir e consultar entidades | Não aplica regra de negócio |
+| Componente | Responsabilidade |
+| --- | --- |
+| **Front-end web** | Mostrar cards, filtros, formulários, mensagens de erro e estados vazios. Validar no navegador para dar retorno rápido. |
+| **API REST** | Receber requisições, converter JSON em objetos, chamar os serviços e devolver as respostas HTTP. |
+| **Autenticação e autorização** | Validar a sessão do SSO, identificar o perfil e verificar a autoria nas operações sobre oportunidades. |
+| **Serviço de Publicação** | Criar, editar, encerrar e reativar oportunidades de acordo com as regras do domínio. |
+| **Serviço de Busca** | Consultar as oportunidades publicadas com os filtros e devolver os resultados ordenados e paginados. |
+| **Serviço de Candidatura** | Conferir o prazo no envio, registrar mudanças de situação e mensagens, listar o histórico e marcar atualizações como lidas. |
+| **Domínio** | Validar os campos e as transições e definir os critérios de situação, filtro e ordenação. |
+| **Repositórios** | Persistir e consultar os dados das entidades. |
 
 ## 7.3 Visão lógica (pacotes e classes)
 
-Refinamento do diagrama de pacotes e de classes da etapa 1. As mudanças em relação à etapa 1 estão marcadas com ★ e justificadas em 7.7.
+As classes refinam o modelo da Etapa 1. As marcações ★ indicam alterações discutidas em 7.7. Os pacotes organizam as duas funcionalidades e a candidatura em uma visão conjunta. As setas entre os pacotes indicam dependências.
 
-```mermaid
-classDiagram
-  direction LR
-  class Responsavel {
-    -id: int
-    -nome: String
-    -email: String
-    -unidade: String ★
-  }
-  class Estudante {
-    -id: int
-    -nome: String
-    -email: String
-    -curso: String
-  }
-  class Oportunidade {
-    -id: int
-    -titulo: String
-    -descricao: String
-    -requisitos: String ★
-    -area: AreaTematica
-    -turnos: List~Turno~ ★
-    -modalidade: Modalidade ★
-    -cargaHorariaSemanal: int ★
-    -vagas: int ★
-    -remuneracao: decimal
-    -inicioInscricoes: Date
-    -fimInscricoes: Date
-    -publicada: boolean
-    -encerradaManualmente: boolean ★
-    -dataEncerramento: Date ★
-    -criadaEm: DateTime ★
-    +validar(): ListaDeErros
-    +situacao(hoje): Situacao ★
-    +aceitaCandidaturas(hoje): boolean
-    +encerrar(hoje) ★
-    +reativar(novoFim, hoje) ★
-  }
-  class FiltroOportunidade {
-    -termo: String
-    -situacao: FiltroSituacao ★
-    -areas: List~AreaTematica~
-    -turnos: List~Turno~
-    -modalidades: List~Modalidade~ ★
-    -remuneracao: FiltroRemuneracao ★
-    -bolsaMinima: decimal ★
-    -cargaMaxima: int ★
-    -ordem: Ordenacao ★
-    +corresponde(op, hoje): boolean
-  }
-  class Candidatura {
-    -id: int
-    -mensagem: String
-    -criadaEm: DateTime
-    -situacao: SituacaoCandidatura ★
-    -naoLida: boolean ★
-    +atualizar(nova, nota, responsavel) ★
-    +desistir(motivo) ★
-  }
-  class RegistroSituacao {
-    -situacao: SituacaoCandidatura
-    -data: Date
-    -autor: Autor
-    -nota: String
-  }
-  class SituacaoCandidatura {
-    <<enumeration>>
-    ENVIADA
-    EM_ANALISE
-    ENTREVISTA
-    SELECIONADA
-    NAO_SELECIONADA
-    DESISTENCIA
-  }
-  class Situacao {
-    <<enumeration>>
-    EM_BREVE
-    ABERTA
-    ENCERRADA
-  }
-  Responsavel "1" -- "0..*" Oportunidade : publica
-  Estudante "1" -- "0..*" Candidatura : envia
-  Oportunidade "1" -- "0..*" Candidatura : recebe
-  Candidatura "1" *-- "1..*" RegistroSituacao : histórico ★
-  Candidatura ..> SituacaoCandidatura
-  Oportunidade ..> Situacao
-  FiltroOportunidade ..> Oportunidade : avalia
-```
+![Classes do domínio da Vitrine de Extensão](diagramas/classes.png)
 
-```mermaid
-flowchart TB
-  subgraph apresentacao
-    TB[TelaBusca] --- TD[TelaDetalhe] --- TP[TelaPublicacao] --- TPa[TelaPainel]
-    TCa[TelaCandidaturas] --- TCo[TelaCandidatos]
-  end
-  subgraph controle
-    CB[ControladorBusca] --- CP[ControladorPublicacao] --- CC[ControladorCandidatura]
-  end
-  subgraph dominio
-    O[Oportunidade] --- F[FiltroOportunidade] --- R[Responsavel] --- C[Candidatura]
-  end
-  subgraph persistencia
-    RO[RepositorioOportunidade] --- RC[RepositorioCandidatura]
-  end
-  apresentacao --> controle --> dominio
-  controle --> persistencia --> dominio
-```
+[Arquivo editável](diagramas/classes.mmd)
+
+![Pacotes de apresentação, controle, domínio e persistência](diagramas/pacotes.png)
+
+[Arquivo editável](diagramas/pacotes.mmd)
 
 ## 7.4 Situação da oportunidade (máquina de estados)
 
 Este diagrama resolve o requisito RF-P4 e a regra de encerrar/reativar (RF-P3). A situação **não é gravada**: ela é calculada a cada leitura a partir de `inicioInscricoes`, `fimInscricoes`, `encerradaManualmente` e da data atual.
 
-```mermaid
-stateDiagram-v2
-  [*] --> EmBreve: publicar [hoje < início]
-  [*] --> Aberta: publicar [início ≤ hoje ≤ término]
-  EmBreve --> Aberta: chega a data de início
-  Aberta --> Encerrada: hoje > término (automático)
-  Aberta --> Encerrada: autor encerra antecipadamente
-  EmBreve --> Encerrada: autor encerra antecipadamente
-  Encerrada --> Aberta: autor reativa com novo término ≥ hoje
-  Encerrada --> [*]
-```
+![Estados da oportunidade e condições de publicação, encerramento e reativação](diagramas/estados-oportunidade.png)
+
+[Arquivo editável](diagramas/estados-oportunidade.mmd)
 
 Regras derivadas:
 
-- `situacao(hoje)`: se `encerradaManualmente` → ENCERRADA; senão se `hoje < inicio` → EM_BREVE; senão se `hoje > fim` → ENCERRADA; senão ABERTA.
+- O encerramento manual tem prioridade. Nos demais casos, a situação é **Em breve** antes do início, **Aberta** do início ao término e **Encerrada** depois do término.
 - O término é **inclusivo**: no dia do término as inscrições ainda estão abertas ("Último dia de inscrições").
-- Reativar exige nova data de término ≥ hoje. Sem isso a oportunidade voltaria a encerrar sozinha no mesmo instante.
+- O autor pode reativar uma oportunidade com novo término igual ou posterior a hoje. Se o novo término vier antes do início anterior, o sistema ajusta o início para hoje. Após a reativação, a situação é **Em breve** se o início efetivo estiver no futuro. Caso contrário, é **Aberta**.
 - Candidatura só é aceita se `situacao(agora) = ABERTA`, verificado **no servidor no momento do envio**.
 
 ### 7.4.1 Acompanhamento da candidatura (máquina de estados)
 
 O grupo definiu que o estudante deve acompanhar a seleção **pela própria plataforma**, sem depender do e-mail institucional. Por isso a candidatura tem uma situação **gravada** (diferente da oportunidade, aqui quem decide é uma pessoa) e um histórico com data, autor e mensagem de cada passo.
 
-```mermaid
-stateDiagram-v2
-  [*] --> Enviada: estudante se candidata (prazo aberto)
-  Enviada --> EmAnalise: responsável inicia a análise
-  Enviada --> Entrevista: responsável agenda entrevista
-  EmAnalise --> Entrevista: responsável agenda entrevista
-  Enviada --> Selecionada
-  EmAnalise --> Selecionada
-  Entrevista --> Selecionada: há vaga livre
-  Enviada --> NaoSelecionada
-  EmAnalise --> NaoSelecionada
-  Entrevista --> NaoSelecionada
-  Enviada --> Desistencia: estudante desiste
-  EmAnalise --> Desistencia: estudante desiste
-  Entrevista --> Desistencia: estudante desiste
-  Selecionada --> [*]
-  NaoSelecionada --> [*]
-  Desistencia --> [*]
-```
+![Estados da candidatura e condições para entrevista, seleção e desistência](diagramas/estados-candidatura.png)
+
+[Arquivo editável](diagramas/estados-candidatura.mmd)
 
 Regras derivadas:
 
-- Só o responsável pela oportunidade muda a situação; só o próprio estudante desiste. Situações finais (Selecionada, Não selecionada, Desistência) não mudam mais.
-- "Entrevista agendada" exige mensagem com data, horário e local; "Selecionada" exige mensagem com os próximos passos. Assim a informação que antes iria por e-mail fica registrada na plataforma.
-- Não é possível selecionar mais estudantes do que o número de vagas.
+- O responsável atualiza a situação. O próprio estudante pode desistir enquanto a candidatura estiver em andamento. **Selecionada**, **Não selecionada** e **Desistência** encerram o fluxo.
+- Ao agendar entrevista, o responsável informa data, horário e local ou link na mensagem. Na seleção, informa os próximos passos. O protótipo exige mensagem preenchida nas duas ações e limita o texto a 600 caracteres.
+- Toda seleção exige uma vaga livre, inclusive quando o responsável seleciona sem passar por análise ou entrevista.
 - Cada mudança feita pelo responsável marca a candidatura como **não lida**; o menu "Minhas candidaturas" mostra um contador até o estudante abrir a página. Um e-mail pode ser enviado como **aviso opcional** ("há uma atualização"), mas o conteúdo fica na plataforma.
 
 ## 7.5 Comunicação: API REST
@@ -237,7 +91,7 @@ Regras derivadas:
 | --- | --- | --- | --- |
 | `GET /api/oportunidades?q=&situacao=&area=&turno=&modalidade=&remuneracao=&bolsaMin=&cargaMax=&ordem=&pagina=` | Buscar e filtrar (F2) | Pública | 200 com `{itens, total, pagina}` |
 | `GET /api/oportunidades/{id}` | Detalhes | Pública | 200; 404 se não existe ou não publicada |
-| `POST /api/oportunidades` | Publicar (F1) | Professor/pesquisador | 201 com `Location`; 422 com `{erros: {campo: mensagem}}` |
+| `POST /api/oportunidades` | Publicar (F1) | Professor/pesquisador | 201 com `Location`, 401 sem sessão, 403 sem permissão ou 422 com `{erros: {campo: mensagem}}` |
 | `PUT /api/oportunidades/{id}` | Editar | Autor | 200; 403 se não é autor; 422 |
 | `POST /api/oportunidades/{id}/encerramento` | Encerrar antecipadamente | Autor | 200; 409 se já encerrada |
 | `POST /api/oportunidades/{id}/reativacao` `{novoFim}` | Reativar | Autor | 200; 409 se não encerrada; 422 se data inválida |
@@ -249,10 +103,9 @@ Regras derivadas:
 | `GET /api/oportunidades/{id}/candidaturas` | Ver candidatos | Autor | 200; 403 se não é autor |
 | `POST /api/candidaturas/{id}/situacao` `{situacao, nota}` | Mudar situação e deixar mensagem ao estudante | Autor | 200; 409 se transição inválida ou vagas esgotadas; 422 se faltar a mensagem obrigatória |
 
-Exemplo de erro de validação (mesmas mensagens dos critérios de aceitação da US1):
+Exemplo de corpo JSON para uma resposta HTTP `422`, com as mensagens dos critérios de aceitação da US1:
 
 ```json
-HTTP/1.1 422 Unprocessable Entity
 {
   "erros": {
     "fimInscricoes": "A data de início não pode ser após a data de término.",
@@ -263,126 +116,55 @@ HTTP/1.1 422 Unprocessable Entity
 
 Sequência de publicação com validação nas duas pontas:
 
-```mermaid
-sequenceDiagram
-  actor P as Professor
-  participant T as TelaPublicacao
-  participant A as API / ControladorPublicacao
-  participant D as Oportunidade (domínio)
-  participant R as RepositorioOportunidade
-  P->>T: preencher formulário e clicar Publicar
-  T->>T: validar no cliente (feedback imediato)
-  alt há erros no cliente
-    T-->>P: resumo de erros + mensagem em cada campo
-  else dados ok
-    T->>A: POST /api/oportunidades
-    A->>A: autenticar e verificar perfil
-    A->>D: new Oportunidade(dados, responsavel).validar()
-    alt erros de regra
-      A-->>T: 422 {erros}
-      T-->>P: mostra erros (nada é salvo)
-    else válido
-      A->>R: salvar(oportunidade)
-      R-->>A: id
-      A-->>T: 201 Created
-      T-->>P: abre a página da oportunidade publicada
-    end
-  end
-```
+![Sequência da publicação com validação no cliente e na API](diagramas/sequencia-publicacao.png)
+
+[Arquivo editável](diagramas/sequencia-publicacao.mmd)
 
 ## 7.6 Persistência e dados
 
-Banco relacional (**PostgreSQL**): os dados são estruturados, há relações claras (responsável → oportunidades → candidaturas) e precisamos de restrições de integridade.
+A versão proposta usa **PostgreSQL** para manter a relação entre usuários, oportunidades, candidaturas e histórico. O modelo ER representa o banco previsto. O protótipo guarda essas informações no navegador.
 
-```mermaid
-erDiagram
-  USUARIO ||--o{ OPORTUNIDADE : publica
-  USUARIO ||--o{ CANDIDATURA : envia
-  OPORTUNIDADE ||--o{ CANDIDATURA : recebe
-  CANDIDATURA ||--|{ HISTORICO_CANDIDATURA : registra
-  USUARIO {
-    int id PK
-    string nome
-    string email UK
-    string perfil "ESTUDANTE | RESPONSAVEL"
-    string unidade_ou_curso
-  }
-  OPORTUNIDADE {
-    int id PK
-    int responsavel_id FK
-    string titulo "<= 120"
-    text descricao
-    text requisitos
-    string area
-    string turnos "MANHA, TARDE, NOITE (1 ou mais)"
-    string modalidade
-    int carga_horaria_semanal "1..40"
-    int vagas "1..100"
-    numeric remuneracao "0 = voluntaria"
-    date inicio_inscricoes
-    date fim_inscricoes "CHECK fim >= inicio"
-    bool publicada
-    bool encerrada_manualmente
-    date data_encerramento
-    timestamp criada_em
-    tsvector busca "titulo + descricao"
-  }
-  CANDIDATURA {
-    int id PK
-    int oportunidade_id FK
-    int estudante_id FK
-    text mensagem
-    string situacao
-    bool nao_lida
-    timestamp criada_em
-  }
-  HISTORICO_CANDIDATURA {
-    int id PK
-    int candidatura_id FK
-    string situacao
-    string autor "ESTUDANTE | RESPONSAVEL"
-    text nota "<= 600"
-    timestamp registrado_em
-  }
-```
+![Modelo ER de usuários, oportunidades, candidaturas e histórico](diagramas/modelo-er.png)
+
+[Arquivo editável](diagramas/modelo-er.mmd)
 
 Decisões de dados:
 
 - `CHECK (fim_inscricoes >= inicio_inscricoes)` no banco repete a regra de RF-P2 como última linha de defesa.
 - `UNIQUE (oportunidade_id, estudante_id)` em CANDIDATURA impede candidatura duplicada mesmo com dois cliques simultâneos.
-- Busca textual com `tsvector` em português + `unaccent` e índice GIN: "saude" encontra "Saúde". Índices B-tree em `area`, `turnos`, `fim_inscricoes` atendem os filtros dentro dos 2 s.
-- Datas de inscrição são `date` (sem hora) no fuso `America/Sao_Paulo`, para "encerrar no fim do dia" ser inequívoco.
+- A proposta usa `tsvector` em português com `unaccent` e índice GIN para a busca textual. A consulta deve encontrar “Saúde” ao buscar “saude”. Índices B-tree podem apoiar os filtros por área e data de término. O teste de carga de 7.8 verifica a meta de desempenho.
+- O banco guarda as datas de inscrição como `date`, sem horário. A aplicação calcula o dia de referência no fuso `America/Sao_Paulo`. O prazo inclui todo o dia do término.
 
 ## 7.7 Decisões técnicas (registro de decisões)
 
 | # | Decisão | Alternativas consideradas | Por quê |
 | --- | --- | --- | --- |
-| D1 | Monólito modular em camadas | Microsserviços; serverless | Escopo pequeno, uma equipe, deploy simples. As camadas já isolam as responsabilidades e permitem extrair serviços depois. |
-| D2 | Situação **calculada** a partir das datas | Coluna `status` atualizada por tarefa agendada (cron) | Não depende de um job rodar: se o cron falha, vagas antigas continuam "abertas" (exatamente o defeito do Mural de Bolsas). |
-| D3 | `encerradaManualmente` + `dataEncerramento` em vez de mexer em `fimInscricoes` | Antecipar `fimInscricoes` para hoje | Preserva o prazo original para histórico e permite reativar sabendo o que foi planejado. |
-| D4 | Estado da busca na URL (query string) | Estado só em memória na página | Links compartilháveis, botão "voltar" funciona e cada combinação de filtros é uma consulta independente, o que evita o "travamento" observado na PROEX UFMG. |
+| D1 | Monólito modular em camadas | Microsserviços ou funções serverless | Escopo pequeno, uma equipe, deploy simples. As camadas já isolam as responsabilidades e permitem extrair serviços depois. |
+| D2 | Situação **calculada** a partir das datas | Coluna `status` atualizada por tarefa agendada (cron) | Calcula a situação em cada consulta. Uma falha em tarefa agendada não deixa oportunidades vencidas abertas. |
+| D3 | `encerradaManualmente` + `dataEncerramento` em vez de mexer em `fimInscricoes` | Antecipar `fimInscricoes` para hoje | Registra a data de encerramento manual e preserva o prazo enquanto a oportunidade está encerrada. A reativação atualiza as datas conforme a regra de 7.4. |
+| D4 | Estado da busca na URL (query string) | Estado só em memória na página | Permite reabrir e compartilhar uma combinação de filtros. O protótipo atualiza a URL da página atual. |
 | D5 | Filtros de situação (flags) separados da ordenação | Situação dentro do menu "Ordenar" | RNF de usabilidade e defeito observado na PROEX UFMG. |
-| D6 | Validação no cliente **e** no servidor, com as mesmas mensagens | Só no cliente | Cliente dá feedback rápido; servidor garante a regra contra requisições diretas. |
-| D7 | Leitura pública, escrita autenticada via SSO institucional | Cadastro próprio com senha | RF-B1 pede acesso sem login; o SSO evita guardar senhas e já identifica vínculo e perfil. |
+| D6 | Validação no cliente **e** no servidor, com as mesmas mensagens | Só no cliente | A tela dá retorno imediato. Na solução proposta, o servidor aplica as regras em cada requisição. No protótipo, o repositório local revalida os dados. |
+| D7 | Consulta pública e operações privadas com autenticação via SSO institucional | Cadastro próprio com senha | A consulta pública atende ao RF-B1. O SSO previsto centraliza o login e fornece dados para identificar vínculo e perfil. |
 | D8 | Candidatura revalida o prazo no envio | Confiar no botão desabilitado | Cobre o caso-limite da etapa 1 (prazo acaba enquanto o aluno lê a página). |
-| D9 | Novos campos no domínio (★ em 7.3) | Manter a classe da etapa 1 | RF-P1 já pedia modalidade e carga horária e chamava de "requisitos" o que a classe chamava de `restricoes` (renomeado); RF-P3 pedia encerrar/reativar e o `publicada: boolean` não representava isso. A carga horária é o dado que liga a solução ao problema (horas de extensão para formar). |
-| D11 | Acompanhamento da candidatura **dentro da plataforma** (situação + histórico + mensagens) | Responsável responde por e-mail institucional | Decisão do grupo: o estudante não deve depender do e-mail para saber se avançou na seleção. Tudo fica registrado e visível nos dois lados; o e-mail vira só um aviso opcional. |
-| D12 | Carga horária **semanal** e turnos combinados, no formato do Mural de Bolsas | Carga total e um único turno | É como as vagas da UFRGS já são anunciadas ("20h, manhã/tarde, R$ 700,00"); evita conversão mental para o estudante. |
-| D10 | Protótipo usa `localStorage` atrás de um repositório com a mesma interface da API | Protótipo só com telas estáticas | Permite demonstrar regras reais (validação, encerramento automático, candidatura) sem servidor; trocar por `fetch` não muda as telas. |
-| D13 | Dez áreas temáticas definidas pelo grupo, valor mínimo da bolsa e limite de horas semanais nos filtros | Áreas da Política Nacional de Extensão; filtro só "com bolsa / voluntária" | Ajuste após o retorno da professora: as áreas ficam próximas dos cursos, e o estudante filtra pela bolsa de que precisa e pelo tempo de que dispõe. |
+| D9 | Novos campos no domínio (★ em 7.3) | Manter a classe da etapa 1 | RF-P1 já pedia modalidade e carga horária e chamava de "requisitos" o que a classe chamava de `restricoes` (renomeado). RF-P3 pedia encerrar/reativar e o `publicada: boolean` não representava isso. A carga horária é o dado que liga a solução ao problema (horas de extensão para formar). |
+| D10 | Repositório local com `localStorage` para demonstrar as operações do sistema | Protótipo só com telas estáticas | Permite validar, publicar e acompanhar candidaturas no navegador. Uma futura integração HTTP precisa adaptar os retornos locais ao contrato da API. Por exemplo, a busca local devolve uma lista e a API prevê `{itens, total, pagina}`. |
+| D11 | Acompanhamento da candidatura **dentro da plataforma** (situação + histórico + mensagens) | Responsável responde por e-mail institucional | Decisão do grupo: o estudante não deve depender do e-mail para saber se avançou na seleção. O histórico fica visível para o estudante e o responsável. O e-mail serve como aviso opcional. |
+| D12 | Carga horária **semanal** e turnos combinados, no formato do Mural de Bolsas | Carga total e um único turno | É como as vagas da UFRGS já são anunciadas ("20h, manhã/tarde, R$ 700,00"). O estudante consegue comparar cargas horárias diretamente. |
+| D13 | Dez áreas temáticas definidas pelo grupo, valor mínimo da bolsa e limite de horas semanais nos filtros | Áreas da Política Nacional de Extensão e filtro "com bolsa / voluntária" | Ajuste após o retorno da professora: as áreas ficam próximas dos cursos, e o estudante filtra pela bolsa de que precisa e pelo tempo de que dispõe. |
 
-Tecnologias sugeridas para a versão real (não implementadas nesta etapa): front-end em HTML/CSS/JS (ou React, se crescer), back-end em Java/Spring Boot ou Node/Express, PostgreSQL, deploy em contêiner na infraestrutura da universidade.
+Para a versão com servidor, as opções são HTML/CSS/JS no front-end, Java/Spring Boot ou Node/Express no back-end e PostgreSQL. A implantação pode usar um contêiner na infraestrutura da universidade.
 
 ## 7.8 Qualidade e requisitos não funcionais
 
-| RNF | Como a arquitetura atende | Como verificar |
+| RNF | Etapa 2, protótipo | Arquitetura proposta e verificação |
 | --- | --- | --- |
-| Desempenho < 2 s | Índices GIN/B-tree, paginação de 20 cards, resposta só com campos do card | Teste de carga com 5.000 oportunidades; medir p95 de `GET /api/oportunidades` |
-| Confiabilidade dos filtros | Consulta sem estado, parâmetros validados com lista de valores permitidos | Teste automatizado combinando filtros, trocando ordenação e limpando |
-| Usabilidade | Flags em painel lateral; ordenação em controle separado; chips removíveis; estado vazio com ação | Teste com 5 estudantes (tarefa: achar vaga de Educação à noite) |
-| Responsividade | Grade de cards fluida; filtros viram gaveta abaixo de 860 px; tabela vira cartões | Verificação em 375 px, 768 px e 1366 px |
-| Segurança | HTTPS; autorização por dono; saída sempre escapada (evita XSS nas descrições); proteção CSRF | Testes de 403 ao editar oportunidade de outro professor |
-| Acessibilidade | HTML semântico, rótulos em todos os campos, `aria-invalid`, resumo de erros com links, foco visível, contraste AA | Navegação só por teclado e leitor de tela |
+| Desempenho | A busca mede o tempo local de filtrar e exibir a lista. | Meta de **p95 < 2 s** em `GET /api/oportunidades` com 5.000 oportunidades. Validar em teste de carga com índices e páginas de 20 cards. |
+| Confiabilidade dos filtros | A tela valida parâmetros da URL e permite combinar filtros, remover seleções e restaurar o estado inicial. | Validar os parâmetros da API e testar as combinações de filtros, a ordenação e o retorno ao estado inicial. |
+| Usabilidade | O painel de filtros, a ordenação separada, os controles para remover filtros e o estado vazio aparecem nas capturas de 7.10.1. | Teste proposto com cinco estudantes. A tarefa é encontrar uma vaga de Educação à noite. |
+| Responsividade | A tela usa grade fluida e abre os filtros em uma gaveta nas larguras menores. | Conferir legibilidade e uso dos controles em 375 px, 768 px e 1366 px. |
+| Segurança | Login simulado. O CA-12 de 10.5 registra a recusa de edição por outro professor no repositório local. | Verificar `401` e `403` na API, HTTPS, escape de conteúdo e proteção CSRF quando a sessão usar cookies. |
+| Acessibilidade | O formulário oferece rótulos, indicação nos campos inválidos e resumo de erros. | Verificar navegação por teclado, foco, anúncio de erros em leitor de tela e contraste AA. |
 
 ## 7.9 Design de interface
 

@@ -1,0 +1,216 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="arquitetura" name="Resumo visual da arquitetura">
+    <mxGraphModel dx="1440" dy="770" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1440" pageHeight="770" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fundo" value="" vertex="1" parent="1" style="rounded=0;absoluteArcSize=1;arcSize=0;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="0" y="0" width="1440" height="770" as="geometry" />
+        </mxCell>
+        <mxCell id="titulo" value="Arquitetura da Vitrine de Extensão" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=34;fontColor=#182d45;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="34" y="15" width="1250" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitulo" value="Monólito modular em camadas com front-end web e API REST" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=19;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="35" y="58" width="1250" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="proposta" value="" vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=28;fillColor=#f2f6fa;strokeColor=#c1d2e1;">
+          <mxGeometry x="32" y="104" width="1376" height="389" as="geometry" />
+        </mxCell>
+        <mxCell id="proposta-titulo" value="Arquitetura proposta" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=24;fontColor=#28577f;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="56" y="113" width="1250" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="servidor" value="" vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=28;fillColor=#e8f0f8;strokeColor=#a5bdd4;">
+          <mxGeometry x="329" y="154" width="1054" height="203" as="geometry" />
+        </mxCell>
+        <mxCell id="servidor-titulo" value="Servidor de aplicação" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=15;fontColor=#28577f;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="348" y="163" width="1250" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="web" value="" vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;fillColor=#ffffff;strokeColor=#7996af;">
+          <mxGeometry x="58" y="223" width="220" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="web-title" value="Apresentação" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=19;fontColor=#28577f;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="74" y="234" width="192" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="web-line1" value="Front-end no navegador" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="74" y="261" width="192" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="web-line2" value="HTML, CSS e JavaScript" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="74" y="282" width="192" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="" vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;fillColor=#ffffff;strokeColor=#7996af;">
+          <mxGeometry x="350" y="217" width="290" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="api-title" value="Controle / API REST" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=19;fontColor=#28577f;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="366" y="228" width="262" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="api-line1" value="Busca · Publicação" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="366" y="255" width="262" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="api-line2" value="Candidatura · Autenticação" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="366" y="276" width="262" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="api-line3" value="e autorização" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="366" y="297" width="262" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="dominio" value="" vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;fillColor=#ffffff;strokeColor=#7996af;">
+          <mxGeometry x="709" y="223" width="252" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="dominio-title" value="Domínio" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=19;fontColor=#28577f;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="725" y="234" width="224" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="dominio-line1" value="Validação, situações" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="725" y="261" width="224" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="dominio-line2" value="e critérios de busca" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="725" y="282" width="224" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="persistencia" value="" vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;fillColor=#ffffff;strokeColor=#7996af;">
+          <mxGeometry x="1031" y="223" width="322" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="persistencia-title" value="Persistência" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=19;fontColor=#28577f;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="1047" y="234" width="294" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="persistencia-line1" value="Repositórios de oportunidades" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="1047" y="261" width="294" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="persistencia-line2" value="e candidaturas" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="1047" y="282" width="294" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sso" value="" vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;fillColor=#f8fbfe;strokeColor=#7996af;">
+          <mxGeometry x="273" y="397" width="208" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="sso-title" value="SSO institucional" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=19;fontColor=#28577f;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="289" y="408" width="180" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="sso-line1" value="Identidade e perfil" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="289" y="435" width="180" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="email" value="" vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;fillColor=#f8fbfe;strokeColor=#7996af;">
+          <mxGeometry x="510" y="397" width="258" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="email-title" value="E-mail opcional" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=19;fontColor=#28577f;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="526" y="408" width="230" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="email-line1" value="Aviso de atualização" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="526" y="435" width="230" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="postgres" value="" vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;fillColor=#f8fbfe;strokeColor=#7996af;">
+          <mxGeometry x="1031" y="397" width="322" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="postgres-title" value="PostgreSQL" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=19;fontColor=#28577f;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="1047" y="408" width="294" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="postgres-line1" value="Dados e restrições de integridade" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="1047" y="435" width="294" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="web-api" edge="1" parent="1" source="web" target="api" style="edgeStyle=none;strokeColor=#577089;strokeWidth=2;endArrow=block;endFill=1;dashed=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="https" value="HTTPS / JSON" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=10;fontColor=#28577f;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="277.0" y="254" width="72" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="api-dominio" edge="1" parent="1" source="api" target="dominio" style="edgeStyle=none;strokeColor=#577089;strokeWidth=2;endArrow=block;endFill=1;dashed=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="persistencia-dominio" edge="1" parent="1" source="persistencia" target="dominio" style="edgeStyle=none;strokeColor=#577089;strokeWidth=2;endArrow=block;endFill=1;dashed=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="api-repositorio" edge="1" parent="1" source="api" target="persistencia" style="edgeStyle=none;strokeColor=#577089;strokeWidth=2;endArrow=block;endFill=1;dashed=0;exitX=0.5;exitY=0;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="495" y="198" />
+              <mxPoint x="1192" y="198" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="usa-repositorios" value="usa repositórios" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=13;fontColor=#28577f;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="781.0" y="179" width="140" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="api-sso" edge="1" parent="1" source="api" target="sso" style="edgeStyle=none;strokeColor=#577089;strokeWidth=2;endArrow=block;endFill=1;dashed=1;exitX=0.09310344827586207;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="candidatura-email" edge="1" parent="1" source="api" target="email" style="edgeStyle=none;strokeColor=#577089;strokeWidth=2;endArrow=block;endFill=1;dashed=1;exitX=0.8586206896551725;exitY=1;entryX=0.3449612403100775;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="repositorio-banco" edge="1" parent="1" source="persistencia" target="postgres" style="edgeStyle=none;strokeColor=#577089;strokeWidth=2;endArrow=block;endFill=1;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="prototipo" value="" vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=28;fillColor=#eef7f2;strokeColor=#b8d0c3;">
+          <mxGeometry x="32" y="518" width="1376" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="prototipo-titulo" value="Protótipo da Etapa 2" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=24;fontColor=#285d53;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="56" y="530" width="1250" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="prototipo-subtitulo" value="Execução no navegador" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="328" y="537" width="270" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="telas" value="" vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;fillColor=#ffffff;strokeColor=#86a997;">
+          <mxGeometry x="58" y="607" width="220" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="telas-title" value="Apresentação" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=19;fontColor=#285d53;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="74" y="618" width="192" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="telas-line1" value="HTML/CSS" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="74" y="645" width="192" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="telas-line2" value="Telas e eventos" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="74" y="666" width="192" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="scripts" value="" vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;fillColor=#ffffff;strokeColor=#86a997;">
+          <mxGeometry x="350" y="607" width="290" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="scripts-title" value="Controle" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=19;fontColor=#285d53;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="366" y="618" width="262" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="scripts-line1" value="js/&lt;página&gt;.js" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="366" y="645" width="262" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="scripts-line2" value="js/shared/sessao.js (simulado)" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="366" y="666" width="262" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="regras" value="" vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;fillColor=#ffffff;strokeColor=#86a997;">
+          <mxGeometry x="709" y="607" width="252" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="regras-title" value="Domínio" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=19;fontColor=#285d53;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="725" y="618" width="224" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="regras-line1" value="js/shared/dominio.js" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="725" y="645" width="224" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="regras-line2" value="Regras compartilhadas" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="725" y="666" width="224" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="local" value="" vertex="1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;fillColor=#ffffff;strokeColor=#86a997;">
+          <mxGeometry x="1031" y="607" width="322" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="local-title" value="Persistência" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=19;fontColor=#285d53;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="1047" y="618" width="294" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="local-line1" value="js/shared/repositorio.js" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="1047" y="645" width="294" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="local-line2" value="localStorage" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;overflow=visible;fontFamily=Arial;fontSize=16;fontColor=#425b73;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="1047" y="666" width="294" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="telas-controle" edge="1" parent="1" source="telas" target="scripts" style="edgeStyle=none;strokeColor=#577089;strokeWidth=2;endArrow=block;endFill=1;dashed=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="controle-regras" edge="1" parent="1" source="scripts" target="regras" style="edgeStyle=none;strokeColor=#577089;strokeWidth=2;endArrow=block;endFill=1;dashed=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="local-regras" edge="1" parent="1" source="local" target="regras" style="edgeStyle=none;strokeColor=#577089;strokeWidth=2;endArrow=block;endFill=1;dashed=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="controle-local" edge="1" parent="1" source="scripts" target="local" style="edgeStyle=none;strokeColor=#577089;strokeWidth=2;endArrow=block;endFill=1;dashed=0;exitX=0.5;exitY=0;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="495" y="583" />
+              <mxPoint x="1192" y="583" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
