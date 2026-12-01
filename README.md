@@ -3,15 +3,16 @@
 Protótipo navegável do trabalho prático de **Engenharia de Software (INF01127 · UFRGS)**.
 Escopo: tornar a extensão universitária mais visível e acessível.
 
-Funcionalidades demonstradas:
+Funcionalidades demonstradas (identificadores dos requisitos da versão final do relatório):
 
-| Funcionalidade | Página | Requisitos da etapa 1 |
+| Funcionalidade | Página | Requisitos |
 | --- | --- | --- |
-| Buscar e filtrar oportunidades | `index.html` | RF-B1 a RF-B4, RNFs de usabilidade, confiabilidade e responsividade |
-| Ver detalhes da oportunidade | `oportunidade.html` | RF-B5, fluxo "inscrições encerradas" |
-| Publicar / editar oportunidade | `publicar.html` | RF-P1, RF-P2, US1 |
-| Encerrar e reativar inscrições | `painel.html` | RF-P3, RF-P4 |
-| Candidatar-se (referência da aula) | `oportunidade.html` | situação-limite do prazo expirando |
+| Buscar e filtrar oportunidades | `index.html` | RF-B1 a RF-B5, RNF-1 (paginação de 20), RNF-2, RNF-3, RNF-4 |
+| Ver detalhes da oportunidade | `oportunidade.html` | RF-B6; encerradas continuam visíveis, sem candidatura |
+| Publicar / editar oportunidade | `publicar.html` | RF-P1 a RF-P4, User Story 1 |
+| Encerrar e reativar inscrições | `painel.html` | RF-P5, RF-P6 |
+| Situação calculada pelas datas | todas | RF-P7 (sem rotina agendada) |
+| Candidatar-se (referência da aula) | `oportunidade.html` | situação-limite do prazo que termina com a página aberta |
 | Acompanhar candidaturas (estudante) | `candidaturas.html` | etapas da seleção e mensagens do responsável, sem depender do e-mail |
 | Analisar candidatos (professor) | `candidatos.html` | mudar a situação e deixar mensagem ao estudante; limite de vagas |
 | Login simulado | `login.html` | pré-condição "usuário autenticado" |
@@ -28,6 +29,19 @@ python -m http.server 8000
 ```
 
 e acesse `http://localhost:8000`. Os dados ficam no `localStorage` do navegador.
+
+## Testes
+
+Os casos de teste do relatório (CT-P01 a CT-P11 e CT-B01 a CT-B11) estão em `testes/` e
+rodam sobre as regras do protótipo (`js/shared/dominio.js` e `js/shared/repositorio.js`),
+sem navegador e sem dependências, com o executor de testes do Node.js (versão 20 ou superior):
+
+```bash
+npm test
+```
+
+Os testes que dependem da tela (confirmação ao cancelar, aviso de busca sem resultados,
+layout em telas estreitas) são verificados manualmente no protótipo.
 
 ## Organização do código
 

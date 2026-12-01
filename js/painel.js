@@ -1,5 +1,5 @@
 /*
- * painel.js — Minhas oportunidades: acompanhar, editar, encerrar e reativar (RF-P3).
+ * painel.js — Minhas oportunidades: acompanhar, editar (RF-P4), encerrar (RF-P5) e reativar (RF-P6).
  */
 (function () {
   'use strict';

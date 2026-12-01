@@ -48,7 +48,7 @@ App.dominio = (function () {
   ];
 
   /* cargaHoraria = horas semanais, como no mural de bolsas (bolsas de extensão costumam ser de 20 h). */
-  var LIMITES = { titulo: 120, descricaoMin: 30, descricaoMax: 2000, requisitosMax: 1000, cargaMax: 40, vagasMax: 100, notaMax: 600, bolsaFiltroMax: 100000 };
+  var LIMITES = { titulo: 120, descricaoMin: 30, descricaoMax: 2000, requisitosMax: 1000, cargaMax: 40, vagasMax: 100, notaMax: 600, bolsaFiltroMax: 100000, porPagina: 20 };
 
   /* ---------- Acompanhamento da candidatura ---------- */
   var CANDIDATURA = {
@@ -118,7 +118,7 @@ App.dominio = (function () {
   }
   var DIAS_URGENTE = 3;
 
-  /* ---------- Situação das inscrições (RF-P4) ---------- */
+  /* ---------- Situação das inscrições (RF-P7): calculada pelas datas, o último dia conta como aberto ---------- */
   function statusDe(op, hoje) {
     hoje = hoje || u.hojeISO();
     if (op.encerradaManualmente) { return STATUS.ENCERRADA; }
@@ -165,7 +165,7 @@ App.dominio = (function () {
     return op.cargaHoraria ? op.cargaHoraria + 'h semanais' : '';
   }
 
-  /* ---------- Validação da publicação (RF-P1, RF-P2) ---------- */
+  /* ---------- Validação da publicação e da edição (RF-P1, RF-P3, RF-P4) ---------- */
   function vazio(valor) {
     return valor === undefined || valor === null || String(valor).trim() === '';
   }
@@ -236,8 +236,8 @@ App.dominio = (function () {
 
     if (inicioOk && fimOk) {
       if (dados.inicioInscricoes > dados.fimInscricoes) {
-        /* Mensagem definida no critério de aceitação da US1. */
-        erros.fimInscricoes = 'A data de início não pode ser após a data de término.';
+        /* Mensagem definida no cenário 1.3 da US1. */
+        erros.fimInscricoes = 'A data de término das inscrições não pode ser anterior à data de início';
       } else if (dados.fimInscricoes < hoje && dados.fimInscricoes !== opcoes.fimOriginal) {
         erros.fimInscricoes = 'A data de término não pode estar no passado.';
       }
@@ -246,7 +246,7 @@ App.dominio = (function () {
     return erros;
   }
 
-  /* ---------- Busca e filtro (RF-B2) ---------- */
+  /* ---------- Busca e filtro (RF-B1 a RF-B4) ---------- */
   function filtroPadrao() {
     return {
       termo: '',

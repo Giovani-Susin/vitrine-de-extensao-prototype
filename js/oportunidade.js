@@ -1,5 +1,5 @@
 /*
- * oportunidade.js — detalhes de uma oportunidade (RF-B5) e candidatura.
+ * oportunidade.js — detalhes de uma oportunidade (RF-B6) e candidatura.
  * Oportunidades encerradas continuam visíveis, mas a candidatura fica bloqueada.
  */
 (function () {

@@ -47,8 +47,7 @@ App.repositorio = (function () {
       return Object.assign({
         id: id,
         encerradaManualmente: false,
-        dataEncerramento: null,
-        publicada: true
+        dataEncerramento: null
       }, campos);
     }
     var oportunidades = [
@@ -242,21 +241,21 @@ App.repositorio = (function () {
   function buscarPublicadas(filtro) {
     var hoje = u.hojeISO();
     var lista = carregar().oportunidades.filter(function (op) {
-      return op.publicada && d.corresponde(op, filtro, hoje);
+      return d.corresponde(op, filtro, hoje);
     });
     return d.ordenar(lista, filtro.ordem, hoje);
   }
 
   function obterPublicada(id) {
     var op = carregar().oportunidades.find(function (x) { return x.id === Number(id); });
-    return op && op.publicada ? copiar(op) : null;
+    return op ? copiar(op) : null;
   }
 
   function contarPorSituacao() {
     var hoje = u.hojeISO();
     var total = { aberta: 0, 'em-breve': 0, encerrada: 0 };
     carregar().oportunidades.forEach(function (op) {
-      if (op.publicada) { total[d.statusDe(op, hoje)] += 1; }
+      total[d.statusDe(op, hoje)] += 1;
     });
     return total;
   }
@@ -303,7 +302,6 @@ App.repositorio = (function () {
     var nova = Object.assign({
       id: dados.proximoId,
       responsavelId: responsavelId,
-      publicada: true,
       encerradaManualmente: false,
       dataEncerramento: null,
       criadaEm: u.hojeISO()
@@ -324,7 +322,7 @@ App.repositorio = (function () {
     return resultado;
   }
 
-  /* RF-P3: encerrar inscrições antecipadamente. */
+  /* RF-P5: encerrar inscrições antecipadamente (oportunidade Aberta ou Em breve). */
   function encerrar(id, responsavelId) {
     return alterarDoResponsavel(id, responsavelId, function (op) {
       if (d.statusDe(op) === d.STATUS.ENCERRADA) { return { ok: false, erro: 'As inscrições já estão encerradas.' }; }
@@ -334,7 +332,8 @@ App.repositorio = (function () {
     });
   }
 
-  /* RF-P3: reativar uma oportunidade encerrada, exigindo um novo término. */
+  /* RF-P6: reativar uma oportunidade encerrada, exigindo um novo término;
+     se ele vier antes do início original, o início passa a ser hoje. */
   function reativar(id, responsavelId, novoFim) {
     return alterarDoResponsavel(id, responsavelId, function (op) {
       var hoje = u.hojeISO();
@@ -387,7 +386,7 @@ App.repositorio = (function () {
   function candidatar(oportunidadeId, alunoId, mensagem) {
     var dados = carregar();
     var op = dados.oportunidades.find(function (x) { return x.id === Number(oportunidadeId); });
-    if (!op || !op.publicada) { return { ok: false, erro: 'Oportunidade não encontrada.' }; }
+    if (!op) { return { ok: false, erro: 'Oportunidade não encontrada.' }; }
     /* Situação-limite: o prazo pode ter acabado enquanto o aluno lia a página. */
     if (!d.aceitaCandidaturas(op)) {
       return { ok: false, erro: 'O prazo de inscrição desta oportunidade terminou. Sua candidatura não foi enviada.' };

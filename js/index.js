@@ -1,7 +1,9 @@
 /*
  * index.js — Buscar e filtrar oportunidades (TelaBusca + ControladorBusca).
  * O estado da busca fica na URL: pode ser compartilhado, sobrevive ao "voltar"
- * e nunca deixa a tela num estado quebrado ao trocar filtros (RNF de confiabilidade).
+ * e nunca deixa a tela num estado quebrado ao trocar filtros (RNF-3).
+ * A lista é atualizada a cada alteração (RF-B4) e paginada em 20 resultados (RNF-1),
+ * para não repetir a lentidão do Mural de Bolsas, que carrega todas as vagas de uma vez.
  */
 (function () {
   'use strict';
@@ -37,7 +39,8 @@
       remuneracao: remuneracao,
       bolsaMinima: remuneracao === 'bolsa' ? d.numeroDeFiltro(p.get('bolsaMin'), d.LIMITES.bolsaFiltroMax) : 0,
       cargaMaxima: d.numeroDeFiltro(p.get('cargaMax'), d.LIMITES.cargaMax),
-      ordem: valorPermitido(p.get('ordem'), d.ORDENACOES, padrao.ordem)
+      ordem: valorPermitido(p.get('ordem'), d.ORDENACOES, padrao.ordem),
+      pagina: Math.max(1, parseInt(p.get('pagina'), 10) || 1)
     };
   }
 
@@ -53,6 +56,7 @@
     if (estado.bolsaMinima) { p.set('bolsaMin', estado.bolsaMinima); }
     if (estado.cargaMaxima) { p.set('cargaMax', estado.cargaMaxima); }
     if (estado.ordem !== padrao.ordem) { p.set('ordem', estado.ordem); }
+    if (estado.pagina > 1) { p.set('pagina', estado.pagina); }
     var consulta = p.toString();
     var url = 'index.html' + (consulta ? '?' + consulta : '');
     try {
@@ -104,7 +108,7 @@
     u.$('#ordenacao').value = estado.ordem;
   }
 
-  /* ---------- Chips de filtros ativos (RF-B3) ---------- */
+  /* ---------- Chips de filtros ativos (RF-B4) ---------- */
   function rotuloDe(opcoes, valor) {
     var achado = opcoes.find(function (o) { return o.valor === valor; });
     return achado ? achado.rotulo : valor;
@@ -164,20 +168,42 @@
       '<li><strong>' + d.AREAS.length + '</strong> áreas temáticas</li>';
   }
 
-  function renderizar() {
+  /* ---------- Paginação (RNF-1) ---------- */
+  function renderizarPaginacao(totalPaginas) {
+    var nav = u.$('#paginacao');
+    nav.hidden = totalPaginas <= 1;
+    if (totalPaginas <= 1) { nav.innerHTML = ''; return; }
+    var atual = estado.pagina;
+    nav.innerHTML =
+      '<button type="button" class="botao botao-secundario botao-pequeno" data-pagina="' + (atual - 1) + '"' +
+        (atual === 1 ? ' disabled' : '') + '>&larr; Anterior</button>' +
+      '<span class="paginacao-texto">Página ' + atual + ' de ' + totalPaginas + '</span>' +
+      '<button type="button" class="botao botao-secundario botao-pequeno" data-pagina="' + (atual + 1) + '"' +
+        (atual === totalPaginas ? ' disabled' : '') + '>Próxima &rarr;</button>';
+  }
+
+  /* Toda mudança de critério volta para a primeira página; só a navegação mantém a página. */
+  function renderizar(manterPagina) {
     var inicio = window.performance.now();
     var resultados = repo.buscarPublicadas(estado);
     var termos = u.separarTermos(estado.termo);
     var chips = chipsAtivos();
 
-    u.$('#lista-oportunidades').innerHTML = resultados.map(function (op) {
+    var quantidade = resultados.length;
+    var porPagina = d.LIMITES.porPagina;
+    var totalPaginas = Math.max(1, Math.ceil(quantidade / porPagina));
+    estado.pagina = manterPagina ? Math.min(Math.max(1, estado.pagina || 1), totalPaginas) : 1;
+    var pagina = resultados.slice((estado.pagina - 1) * porPagina, estado.pagina * porPagina);
+
+    u.$('#lista-oportunidades').innerHTML = pagina.map(function (op) {
       return comp.cardOportunidade(op, { termos: termos });
     }).join('');
 
-    var quantidade = resultados.length;
-    u.$('#contagem-resultados').textContent = quantidade === 1
+    u.$('#contagem-resultados').textContent = (quantidade === 1
       ? '1 oportunidade encontrada'
-      : quantidade + ' oportunidades encontradas';
+      : quantidade + ' oportunidades encontradas') +
+      (totalPaginas > 1 ? ' · página ' + estado.pagina + ' de ' + totalPaginas : '');
+    renderizarPaginacao(totalPaginas);
 
     var vazio = u.$('#estado-vazio');
     vazio.hidden = quantidade > 0;
@@ -266,6 +292,14 @@
       proximo.focus();
     });
 
+    u.$('#paginacao').addEventListener('click', function (evento) {
+      var botao = evento.target.closest('button[data-pagina]');
+      if (!botao || botao.disabled) { return; }
+      estado.pagina = Number(botao.getAttribute('data-pagina'));
+      renderizar(true);
+      u.$('#contagem-resultados').scrollIntoView({ block: 'start' });
+    });
+
     u.$('#limpar-todos').addEventListener('click', limparTudo);
     u.$('#limpar-vazio').addEventListener('click', limparTudo);
     u.$('#limpar-filtros-mobile').addEventListener('click', limparTudo);
@@ -283,5 +317,5 @@
   sincronizarControles();
   ligarEventos();
   renderizarNumeros();
-  renderizar();
+  renderizar(true);
 })();

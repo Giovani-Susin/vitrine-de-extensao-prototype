@@ -330,6 +330,24 @@
 }
 
 /* ---------- Grade de cards ---------- */
+/* Paginação dos resultados (RNF-1): 20 oportunidades por página. */
+.paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.paginacao[hidden] {
+  display: none;
+}
+
+.paginacao-texto {
+  color: var(--cor-texto-suave);
+  font-size: 0.95rem;
+}
+
 .grade-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
