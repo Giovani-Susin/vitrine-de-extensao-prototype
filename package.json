@@ -1,0 +1,12 @@
+{
+  "name": "vitrine-de-extensao-prototipo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Protótipo da Vitrine de Extensão (INF01127 - UFRGS). Sem dependências: os testes usam o executor nativo do Node.js.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
